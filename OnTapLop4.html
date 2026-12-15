@@ -1,0 +1,2740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Ôn Tập Đa Môn Lớp 4 - Cuối Học Kì I</title>
+  <style>
+    :root {
+      --bg-page: #f5f7fb;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --info: #0284c7;
+      --info-soft: #f0f9ff;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER & SUBJECT PORTAL */
+    .app-header {
+      background: linear-gradient(135deg, #065f46 0%, #0f766e 55%, #0369a1 100%);
+      color: #ffffff;
+      padding: 18px 16px 22px;
+      box-shadow: 0 4px 16px rgba(6, 95, 70, 0.18);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .btn-reset-all {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-reset-all:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* SUBJECT CARDS GRID */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 460px) {
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .subject-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      padding: 12px 14px;
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .subject-card:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .subject-card.active {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: #fbbf24;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .sub-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .sub-emoji {
+      font-size: 1.45rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+    }
+
+    .subject-card.active .sub-emoji {
+      background: var(--primary-soft);
+    }
+
+    .sub-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      line-height: 1.25;
+    }
+
+    .sub-count {
+      font-size: 0.76rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .subject-card.active .sub-count {
+      color: var(--text-muted);
+      opacity: 1;
+    }
+
+    .sub-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .subject-card.active .sub-badges {
+      border-top-color: var(--border-light);
+    }
+
+    .badge-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .subject-card.active .badge-pill {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .subject-card.active .badge-pill.score {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    /* STICKY TOOLBAR */
+    .sticky-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stats-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+
+    .stat-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .stat-box strong {
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .stat-box.score-box strong {
+      color: #b45309;
+      font-size: 0.95rem;
+    }
+
+    .actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .btn-amber:hover {
+      background: #fef3c7;
+    }
+
+    .btn-amber.active-state {
+      background: #d97706;
+      border-color: #b45309;
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-shuffle.active-state {
+      background: var(--info-soft);
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+
+    /* MAIN CONTENT & FILTERS */
+    main {
+      flex: 1;
+      padding: 18px 16px 40px;
+    }
+
+    .filter-panel {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-btn {
+      padding: 7px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border-light);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .pill-btn:hover {
+      background: var(--primary-soft);
+      border-color: #a7f3d0;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .sub-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .status-chip.active {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .status-chip.wrong.active {
+      background: var(--danger);
+    }
+
+    .status-chip.correct.active {
+      background: var(--primary);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 7px 12px 7px 32px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.84rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box span {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* QUESTION CARDS */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s;
+    }
+
+    .q-card.is-correct {
+      border-color: #34d399;
+    }
+
+    .q-card.is-wrong {
+      border-color: #fca5a5;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-num {
+      background: var(--primary-dark);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .q-topic-tag {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .q-type-tag {
+      background: var(--info-soft);
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 7px;
+    }
+
+    .q-result-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .q-result-tag.ok {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .q-result-tag.err {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .btn-toggle-ans {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-toggle-ans.shown {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .q-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    .q-visual {
+      margin: 10px 0 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .q-visual svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* MCQ OPTIONS */
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mcq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mcq-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.93rem;
+      color: #1e293b;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .mcq-btn:hover {
+      background: var(--primary-soft);
+      border-color: #6ee7b7;
+    }
+
+    .mcq-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .mcq-btn.selected-correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+      font-weight: 700;
+    }
+
+    .mcq-btn.selected-correct .mcq-key {
+      background: #059669;
+      border-color: #059669;
+      color: #fff;
+    }
+
+    .mcq-btn.selected-wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+      font-weight: 700;
+    }
+
+    .mcq-btn.selected-wrong .mcq-key {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
+
+    .mcq-btn.revealed-ans {
+      background: #ecfdf5;
+      border-color: #10b981;
+      border-style: dashed;
+      font-weight: 700;
+    }
+
+    .mcq-btn.revealed-ans .mcq-key {
+      background: #059669;
+      border-color: #059669;
+      color: #fff;
+    }
+
+    /* MULTI SELECT */
+    .multi-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .multi-prompt-a {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #78350f;
+      margin-bottom: 10px;
+    }
+
+    .multi-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .multi-item-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .multi-item-btn.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .multi-item-btn.wrong-checked {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      font-weight: 700;
+    }
+
+    .check-square {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .multi-item-btn.checked .check-square {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* TRUE / FALSE & TABLE CHECK */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .tf-row.ok {
+      background: #ecfdf5;
+      border-color: #34d399;
+    }
+
+    .tf-row.err {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .tf-text {
+      flex: 1;
+      min-width: 210px;
+      font-size: 0.93rem;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      min-width: 44px;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tf-btn.chosen-ok {
+      background: #059669;
+      border-color: #059669;
+      color: #fff;
+    }
+
+    .tf-btn.chosen-err {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
+
+    .tf-btn.hint-ans {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+    }
+
+    /* FILL BLANK */
+    .fill-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .fill-passage {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      line-height: 2;
+      margin-bottom: 12px;
+    }
+
+    .blank-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 110px;
+      padding: 1px 10px;
+      margin: 0 3px;
+      border-bottom: 2.5px dashed var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      border-radius: 6px;
+      cursor: pointer;
+      vertical-align: baseline;
+    }
+
+    .blank-chip.active {
+      border-color: #d97706;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .blank-chip.ok {
+      border-bottom-style: solid;
+      border-color: #059669;
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .blank-chip.err {
+      border-bottom-style: solid;
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .bank-word {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .bank-word:hover {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .bank-word.used {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .fill-inputs-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .fill-text-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .fill-text-inputs input {
+      width: 145px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.84rem;
+      font-family: inherit;
+    }
+
+    /* MATCHING */
+    .match-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-ref-b {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .match-ref-b div {
+      margin: 4px 0;
+    }
+
+    .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .match-row.ok {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+
+    .match-row.err {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .match-row select {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: #fff;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ORDERING STEPS */
+    .order-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.91rem;
+    }
+
+    .order-item select {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-weight: 800;
+      font-size: 0.84rem;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    /* ESSAY / PRACTICE */
+    .essay-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .essay-box textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .essay-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ANSWER REVEAL CALLOUT */
+    .answer-callout {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .answer-callout .ans-body {
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+
+    .card-footer-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    /* MODAL & TOAST */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 430px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .modal-card p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .modal-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .modal-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      transform: translateY(90px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border-light);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER & CHỌN MÔN HỌC -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">🎓</div>
+          <div>
+            <h1>Cổng Ôn Tập Đa Môn Lớp 4 — Cuối Học Kì I</h1>
+            <p>Chọn môn học bên dưới để luyện tập, xem/ẩn đáp án và theo dõi điểm số từng môn</p>
+          </div>
+        </div>
+        <button class="btn-reset-all" onclick="openResetModal('all')" title="Xóa tiến độ của cả 4 môn">
+          🔄 Làm mới tất cả các môn
+        </button>
+      </div>
+
+      <!-- 4 THẺ MÔN HỌC -->
+      <div class="subject-grid" id="subjectGrid"></div>
+    </div>
+  </header>
+
+  <!-- THANH CÔNG CỤ CHỨC NĂNG CỦA MÔN ĐANG CHỌN -->
+  <div class="sticky-toolbar">
+    <div class="container toolbar-row">
+      <div class="stats-group">
+        <div class="stat-box">
+          <span>📘 Môn:</span>
+          <strong id="currentSubjectName">Lịch sử & Địa lí</strong>
+        </div>
+        <div class="stat-box">
+          <span>✍️ Đã làm:</span>
+          <strong id="statDone">0/0</strong>
+        </div>
+        <div class="stat-box">
+          <span>✅ Đúng:</span>
+          <strong id="statCorrect">0</strong>
+        </div>
+        <div class="stat-box score-box">
+          <span>🏆 Điểm (thang 10):</span>
+          <strong id="statScore">0.0</strong>
+        </div>
+      </div>
+
+      <div class="actions-group">
+        <button id="btnToggleAllAnswers" class="btn btn-amber" onclick="toggleAllAnswers()">
+          <span id="iconToggleAll">👁️</span>
+          <span id="textToggleAll">Hiện tất cả đáp án</span>
+        </button>
+        <button id="btnShuffle" class="btn btn-shuffle" onclick="toggleShuffle()">
+          <span>🔀</span>
+          <span id="textShuffle">Xáo trộn</span>
+        </button>
+        <button class="btn btn-primary" onclick="openResetModal('current')">
+          <span>🔄</span>
+          <span>Làm mới môn này</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="container">
+    <!-- BỘ LỌC CHỦ ĐỀ & TRẠNG THÁI -->
+    <section class="filter-panel">
+      <div class="topic-pills" id="topicPills"></div>
+      <div class="sub-filter-bar">
+        <div class="status-pills" id="statusPills">
+          <button class="status-chip active" data-status="all" onclick="setStatusFilter('all')">Tất cả</button>
+          <button class="status-chip" data-status="unanswered" onclick="setStatusFilter('unanswered')">Chưa làm</button>
+          <button class="status-chip wrong" data-status="wrong" onclick="setStatusFilter('wrong')">Làm sai</button>
+          <button class="status-chip correct" data-status="correct" onclick="setStatusFilter('correct')">Làm đúng</button>
+        </div>
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Tìm từ khóa trong môn này..." oninput="handleSearch(this.value)" />
+        </div>
+      </div>
+    </section>
+
+    <!-- DANH SÁCH CÂU HỎI -->
+    <section class="questions-list" id="questionsList"></section>
+
+    <!-- TRẠNG THÁI TRỐNG KHI LỌC -->
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <div style="font-size: 2.2rem; margin-bottom: 8px;">🔎</div>
+      <h3 style="margin: 0 0 6px;">Không tìm thấy câu hỏi phù hợp</h3>
+      <p style="margin: 0 0 14px; color: #64748b; font-size: 0.9rem;">Em hãy thử chọn lại "Tất cả" chủ đề hoặc xóa từ khóa tìm kiếm nhé!</p>
+      <button class="btn btn-primary" onclick="resetFilters()">Hiển thị toàn bộ câu hỏi của môn</button>
+    </div>
+  </main>
+
+  <footer>
+    Chúc các em học sinh lớp 4 ôn tập thật vui và đạt kết quả cao trong kì thi Cuối Học Kì I! 🌟
+  </footer>
+
+  <!-- MODAL XÁC NHẬN LÀM MỚI -->
+  <div id="resetModal" class="modal-backdrop" onclick="if(event.target===this) closeResetModal()">
+    <div class="modal-card">
+      <h3 id="modalTitle">🔄 Làm mới môn học này?</h3>
+      <p id="modalDesc">Toàn bộ câu trả lời và điểm số của môn hiện tại sẽ được xóa về 0, đồng thời tất cả đáp án sẽ được ẩn đi để em ôn lại từ đầu.</p>
+      <label class="modal-check">
+        <input type="checkbox" id="shuffleOnResetCheckbox" />
+        <span>Xáo trộn ngẫu nhiên thứ tự câu hỏi sau khi làm mới</span>
+      </label>
+      <div class="modal-btns">
+        <button class="btn" onclick="closeResetModal()">Hủy bỏ</button>
+        <button class="btn btn-primary" onclick="confirmReset()">Đồng ý làm mới</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // HÌNH MINH HỌA SVG TRỰC QUAN CHO CÁC CÂU HỎI CÓ HÌNH (KHOA HỌC, TIN HỌC, CÔNG NGHỆ)
+    // =========================================================================
+    const VISUALS = {
+      sci_states: `<svg width="460" height="125" viewBox="0 0 460 125">
+        <rect x="8" y="8" width="136" height="108" rx="12" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+        <path d="M55 32 h30 v12 h-10 v10 c12 4 16 14 16 26 h-12 c0-8-4-13-12-13 s-12 5-12 13 h-12 c0-12 4-22 16-26 v-10 h-4 z" fill="#0284c7"/>
+        <path d="M76 82 q6 10 0 18 q-6-8 0-18" fill="#0ea5e9"/>
+        <text x="76" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">(1) Nước chảy từ vòi</text>
+
+        <rect x="162" y="8" width="136" height="108" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+        <rect x="200" y="34" width="32" height="32" rx="4" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+        <rect x="224" y="46" width="32" height="32" rx="4" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+        <text x="230" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">(2) Viên nước đá</text>
+
+        <rect x="316" y="8" width="136" height="108" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+        <ellipse cx="384" cy="76" rx="26" ry="18" fill="#64748b"/>
+        <path d="M406 66 l16 -12 l4 6 l-16 12 z" fill="#475569"/>
+        <path d="M424 46 q8-12 0-22 M432 48 q10-12 2-24" stroke="#94a3b8" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <text x="384" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">(3) Hơi nước bốc lên</text>
+      </svg>`,
+
+      sci_freeze: `<svg width="420" height="105" viewBox="0 0 420 105">
+        <rect x="10" y="10" width="150" height="85" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <polygon points="45,42 125,42 115,74 55,74" fill="#7dd3fc" stroke="#0369a1" stroke-width="2"/>
+        <text x="85" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Rót nước lỏng vào khay</text>
+        <path d="M175 52 h65" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="248,52 236,45 236,59" fill="#10b981"/>
+        <rect x="260" y="10" width="150" height="85" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <polygon points="295,42 375,42 365,74 305,74" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+        <line x1="322" y1="42" x2="320" y2="74" stroke="#1d4ed8" stroke-width="1.5"/>
+        <line x1="348" y1="42" x2="350" y2="74" stroke="#1d4ed8" stroke-width="1.5"/>
+        <text x="335" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Đông thành đá (ngăn đá)</text>
+      </svg>`,
+
+      sci_photo: `<svg width="440" height="145" viewBox="0 0 440 145">
+        <rect x="6" y="6" width="428" height="133" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+        <circle cx="220" cy="74" r="24" fill="#22c55e"/>
+        <text x="220" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">THỰC VẬT</text>
+        <rect x="150" y="14" width="140" height="24" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="220" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">(1) ...........................</text>
+        <line x1="220" y1="38" x2="220" y2="49" stroke="#f59e0b" stroke-width="2"/>
+        <rect x="16" y="62" width="150" height="24" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+        <text x="91" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Khí các-bô-níc + (3) ........</text>
+        <line x1="166" y1="74" x2="194" y2="74" stroke="#0284c7" stroke-width="2"/>
+        <rect x="274" y="62" width="150" height="24" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="349" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">(2) .........................</text>
+        <line x1="246" y1="74" x2="274" y2="74" stroke="#16a34a" stroke-width="2"/>
+        <rect x="145" y="108" width="150" height="24" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+        <text x="220" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#854d0e">(4) .........................</text>
+        <line x1="220" y1="98" x2="220" y2="108" stroke="#ca8a04" stroke-width="2"/>
+      </svg>`,
+
+      sci_animal: `<svg width="450" height="145" viewBox="0 0 450 145">
+        <rect x="6" y="6" width="438" height="133" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+        <rect x="178" y="54" width="94" height="36" rx="10" fill="#f97316"/>
+        <text x="225" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">ĐỘNG VẬT</text>
+        <text x="85" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">LẤY VÀO →</text>
+        <rect x="16" y="34" width="136" height="22" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+        <text x="84" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">(1) .........................</text>
+        <rect x="16" y="62" width="136" height="22" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+        <text x="84" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">(2) .........................</text>
+        <rect x="16" y="90" width="136" height="22" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+        <text x="84" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Thức ăn</text>
+        <line x1="154" y1="72" x2="176" y2="72" stroke="#0284c7" stroke-width="2"/>
+
+        <text x="365" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">→ THẢI RA</text>
+        <rect x="298" y="34" width="136" height="22" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="366" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Khí các-bô-níc</text>
+        <rect x="298" y="62" width="136" height="22" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="366" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">(3) .........................</text>
+        <rect x="298" y="90" width="136" height="22" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="366" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">(4) .........................</text>
+        <line x1="274" y1="72" x2="296" y2="72" stroke="#dc2626" stroke-width="2"/>
+      </svg>`,
+
+      it_hw_sw: `<svg width="450" height="115" viewBox="0 0 450 115">
+        <rect x="10" y="10" width="100" height="92" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+        <rect x="28" y="24" width="64" height="40" rx="4" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+        <rect x="52" y="64" width="16" height="10" fill="#475569"/>
+        <text x="60" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Màn hình</text>
+
+        <rect x="120" y="10" width="100" height="92" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+        <rect x="132" y="36" width="76" height="28" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+        <text x="170" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Bàn phím</text>
+
+        <rect x="230" y="10" width="100" height="92" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+        <rect x="255" y="24" width="50" height="44" rx="10" fill="#f97316"/>
+        <text x="280" y="51" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">P</text>
+        <text x="280" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Trình chiếu (PM)</text>
+
+        <rect x="340" y="10" width="100" height="92" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+        <circle cx="390" cy="46" r="20" fill="#8b5cf6"/>
+        <text x="390" y="51" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">🎮</text>
+        <text x="390" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Trò chơi (PM)</text>
+      </svg>`,
+
+      it_keyboard: `<svg width="450" height="115" viewBox="0 0 450 115">
+        <rect x="8" y="8" width="210" height="98" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+        <text x="113" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Hình a) Đặt tay hàng phím cơ sở</text>
+        <rect x="22" y="34" width="182" height="16" rx="3" fill="#e2e8f0"/>
+        <rect x="22" y="53" width="182" height="18" rx="3" fill="#a7f3d0" stroke="#059669" stroke-width="1.5"/>
+        <text x="113" y="66" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">A  S  D  F  [G H]  J  K  L  ;</text>
+        <rect x="22" y="74" width="182" height="16" rx="3" fill="#e2e8f0"/>
+
+        <rect x="232" y="8" width="210" height="98" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.5"/>
+        <text x="337" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">Hình b) Đặt tay lệch lên hàng trên</text>
+        <rect x="246" y="34" width="182" height="18" rx="3" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="337" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">Q  W  E  R  [T Y]  U  I  O  P</text>
+        <rect x="246" y="55" width="182" height="16" rx="3" fill="#e2e8f0"/>
+        <rect x="246" y="74" width="182" height="16" rx="3" fill="#e2e8f0"/>
+      </svg>`,
+
+      it_webpage: `<svg width="450" height="125" viewBox="0 0 450 125">
+        <rect x="8" y="6" width="434" height="113" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="8" y="6" width="434" height="22" rx="10" fill="#e2e8f0"/>
+        <text x="24" y="21" font-size="10" font-weight="700" fill="#475569">🌐 https://www.google.com/search?q=Tet+Trung+thu</text>
+        <rect x="20" y="36" width="130" height="72" rx="8" fill="#1e293b"/>
+        <polygon points="78,62 78,82 96,72" fill="#10b981"/>
+        <rect x="24" y="40" width="32" height="18" rx="4" fill="#059669"/>
+        <text x="40" y="53" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">01</text>
+        <text x="85" y="101" text-anchor="middle" font-size="10" fill="#fff">Video Trung thu</text>
+
+        <rect x="162" y="36" width="130" height="72" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+        <rect x="166" y="40" width="32" height="18" rx="4" fill="#d97706"/>
+        <text x="182" y="53" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">02</text>
+        <circle cx="235" cy="70" r="16" fill="#fbbf24"/>
+        <text x="227" y="101" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Hình ảnh</text>
+
+        <rect x="304" y="36" width="126" height="72" rx="8" fill="#f0f9ff" stroke="#0284c7"/>
+        <rect x="308" y="40" width="32" height="18" rx="4" fill="#0284c7"/>
+        <text x="324" y="53" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">03</text>
+        <text x="367" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Giới thiệu:</text>
+        <text x="367" y="88" text-anchor="middle" font-size="9.5" fill="#334155">Rằm tháng 8 âm lịch...</text>
+      </svg>`,
+
+      it_file_icons: `<svg width="450" height="90" viewBox="0 0 450 90">
+        <g transform="translate(10,10)">
+          <rect width="80" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="40" y="32" text-anchor="middle" font-size="18">📋</text>
+          <text x="40" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#1e40af">Copy Paste</text>
+        </g>
+        <g transform="translate(98,10)">
+          <rect width="80" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="40" y="32" text-anchor="middle" font-size="18">📂➡️</text>
+          <text x="40" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#1e40af">Move to</text>
+        </g>
+        <g transform="translate(186,10)">
+          <rect width="80" height="68" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+          <text x="40" y="32" text-anchor="middle" font-size="18">❌</text>
+          <text x="40" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">Delete</text>
+        </g>
+        <g transform="translate(274,10)">
+          <rect width="80" height="68" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+          <text x="40" y="32" text-anchor="middle" font-size="18">✏️🔤</text>
+          <text x="40" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">Rename</text>
+        </g>
+        <g transform="translate(362,10)">
+          <rect width="80" height="68" rx="8" fill="#fffbeb" stroke="#fde047"/>
+          <text x="40" y="32" text-anchor="middle" font-size="18">📁➕</text>
+          <text x="40" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">New folder</text>
+        </g>
+      </svg>`,
+
+      tech_shears: `<svg width="240" height="100" viewBox="0 0 240 100">
+        <rect x="8" y="8" width="224" height="84" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+        <path d="M40 35 C80 35, 110 48, 130 50 L185 32 C195 30, 198 42, 180 50 L130 55" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+        <path d="M40 68 C80 68, 110 55, 130 52 L185 68 C195 70, 198 58, 180 50" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="132" cy="51" r="6" fill="#0f172a"/>
+        <text x="120" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Dụng cụ cắt tỉa cành cây</text>
+      </svg>`
+    };
+
+    // =========================================================================
+    // DỮ LIỆU ĐẦY ĐỦ 4 MÔN HỌC (268 CÂU HỎI / BÀI TẬP)
+    // =========================================================================
+    const SUBJECTS = [
+      {
+        id: 'lsdl',
+        name: 'Lịch sử & Địa lí',
+        shortName: 'Lịch sử & Địa lí',
+        icon: '🗺️',
+        topics: [
+          { id: 'cd2', label: 'Chủ đề 2: Trung du & MN phía Bắc' },
+          { id: 'cd3_1', label: 'Chủ đề 3: Đồng bằng Bắc Bộ (P1)' },
+          { id: 'cd3_2', label: 'Chủ đề 3: Đồng bằng Bắc Bộ (P2)' }
+        ],
+        questions: [
+          // CHỦ ĐỀ 2 (30 CÂU)
+          { id: 'ls_1', topic: 'cd2', num: 1, type: 'mcq', question: 'Đỉnh núi nào cao nhất nước ta, được gọi là “nóc nhà Đông Dương”?', options: { A: 'Đỉnh Mẫu Sơn', B: 'Đỉnh Tây Côn Lĩnh', C: 'Đỉnh Phan-xi-păng', D: 'Đỉnh Tam Đảo' }, answer: 'C' },
+          { id: 'ls_2', topic: 'cd2', num: 2, type: 'mcq', question: 'Vùng nào sau đây là vùng duy nhất của nước ta không giáp biển?', options: { A: 'Trung du và miền núi phía Bắc', B: 'Đồng bằng sông Hồng', C: 'Bắc Trung Bộ và Nam Trung Bộ', D: 'Nam Bộ' }, answer: 'A' },
+          { id: 'ls_3', topic: 'cd2', num: 3, type: 'mcq', question: 'Dãy núi cao và đồ sộ nhất nước ta nằm ở vùng Trung du và miền núi phía Bắc là dãy núi nào?', options: { A: 'Hoàng Liên Sơn', B: 'Trường Sơn Nam', C: 'Bạch Mã', D: 'Tam Đảo' }, answer: 'A' },
+          { id: 'ls_4', topic: 'cd2', num: 4, type: 'mcq', question: 'Đỉnh núi cao nhất của vùng Trung du và miền núi phía Bắc là đỉnh nào?', options: { A: 'Langbiang', B: 'Phan-xi-păng', C: 'Bà Đen', D: 'Ngọc Linh' }, answer: 'B' },
+          { id: 'ls_5', topic: 'cd2', num: 5, type: 'mcq', question: 'Một số khoáng sản chính của vùng Trung du và miền núi phía Bắc là:', options: { A: 'Than, sắt, a-pa-tít, đá vôi', B: 'Dầu mỏ, khí tự nhiên, muối biển', C: 'Bô-xít, san hô, cát trắng', D: 'Đất sét đỏ, vôi sống, than bùn' }, answer: 'A' },
+          { id: 'ls_6', topic: 'cd2', num: 6, type: 'mcq', question: 'Các dân tộc sinh sống lâu đời ở vùng Trung du và miền núi phía Bắc là:', options: { A: 'Mường, Thái, Dao, Mông, Tày, Nùng, Kinh', B: 'Chăm, Khơ-me, Hoa, Kinh', C: 'Ê Đê, Ba Na, Gia Rai, Cơ Ho', D: 'Chơ Ro, Xtiêng, Mạ, Chu Ru' }, answer: 'A' },
+          { id: 'ls_7', topic: 'cd2', num: 7, type: 'mcq', question: 'Khoáng sản a-pa-tít ở vùng Trung du và miền núi phía Bắc chủ yếu dùng để sản xuất gì?', options: { A: 'Vật liệu xây dựng', B: 'Phân lân', C: 'Đồ gốm sứ', D: 'Trang sức bạc' }, answer: 'B' },
+          { id: 'ls_8', topic: 'cd2', num: 8, type: 'mcq', question: 'Vùng Trung du và miền núi phía Bắc có đặc điểm dân cư như thế nào?', options: { A: 'Không có người dân sinh sống ở vùng núi', B: 'Chỉ có một dân tộc sinh sống, rất đông đúc', C: 'Nhiều dân tộc cùng sinh sống, dân cư thưa thớt', D: 'Dân cư tập trung dày đặc nhất cả nước' }, answer: 'C' },
+          { id: 'ls_9', topic: 'cd2', num: 9, type: 'mcq', question: 'Đâu là một cách thức khai thác tự nhiên tiêu biểu của người dân ở vùng Trung du và miền núi phía Bắc?', options: { A: 'Đánh bắt hải sản xa bờ', B: 'Làm muối trên ruộng muối ven biển', C: 'Trồng lúa trên đồng bằng ngập nước', D: 'Làm ruộng bậc thang' }, answer: 'D' },
+          { id: 'ls_10', topic: 'cd2', num: 10, type: 'mcq', question: 'Loại khoáng sản nào sau đây được khai thác ở vùng Trung du và miền núi phía Bắc?', options: { A: 'A-pa-tít', B: 'Dầu thô ngoài khơi', C: 'Muối mỏ ven biển', D: 'San hô biển sâu' }, answer: 'A' },
+          { id: 'ls_11', topic: 'cd2', num: 11, type: 'mcq', question: 'Một số lễ hội tiêu biểu ở vùng Trung du và miền núi phía Bắc là:', options: { A: 'Lễ hội Gầu Tào, lễ hội Lồng Tồng', B: 'Hội Lim, hội chùa Hương', C: 'Lễ Rước cá Ông, lễ hội Ka-tê', D: 'Lễ Kỳ yên, lễ hội Cầu bông' }, answer: 'A' },
+          { id: 'ls_12', topic: 'cd2', num: 12, type: 'mcq', question: 'Một số loại hình múa hát dân gian tiêu biểu ở vùng Trung du và miền núi phía Bắc:', options: { A: 'Hát quan họ, múa xoè Thái', B: 'Hát bội, đờn ca tài tử', C: 'Múa xoè Thái, hát bội', D: 'Hát Then, múa xoè Thái' }, answer: 'D' },
+          { id: 'ls_13', topic: 'cd2', num: 13, type: 'mcq', question: 'Nét sinh hoạt mua bán, giao lưu đặc trưng ở vùng Trung du và miền núi phía Bắc là gì?', options: { A: 'Trung tâm thương mại', B: 'Siêu thị hải sản', C: 'Chợ nổi trên sông', D: 'Chợ phiên' }, answer: 'D' },
+          { id: 'ls_14', topic: 'cd2', num: 14, type: 'mcq', question: 'Chợ phiên ở vùng Trung du và miền núi phía Bắc thường họp vào thời gian nào?', options: { A: 'Chỉ vào dịp nghỉ hè', B: 'Vào tất cả các giờ trong ngày', C: 'Vào những ngày nhất định theo phiên', D: 'Chỉ vào ngày mùng 1 hằng tháng' }, answer: 'C' },
+          { id: 'ls_15', topic: 'cd2', num: 15, type: 'mcq', question: 'Hàng hoá nào thường thấy nhiều ở chợ phiên vùng Trung du và miền núi phía Bắc?', options: { A: 'Hàng thổ cẩm và sản vật núi rừng', B: 'Cá biển tươi và tôm hùm', C: 'Máy móc công nghiệp nặng', D: 'Dừa sáp và trái cây miệt vườn' }, answer: 'A' },
+          { id: 'ls_16', topic: 'cd2', num: 16, type: 'mcq', question: 'Khu di tích Đền Hùng chủ yếu thuộc xã nào của tỉnh Phú Thọ?', options: { A: 'Xã Hy Cương', B: 'Xã Cổ Loa', C: 'Xã Đồng Văn', D: 'Xã Bát Tràng' }, answer: 'A' },
+          { id: 'ls_17', topic: 'cd2', num: 17, type: 'mcq', question: 'Đền Hùng nằm ở tỉnh nào của nước ta?', options: { A: 'Cao Bằng', B: 'Phú Thọ', C: 'Sơn La', D: 'Điện Biên' }, answer: 'B' },
+          { id: 'ls_18', topic: 'cd2', num: 18, type: 'mcq', question: 'Lễ giỗ Tổ Hùng Vương tổ chức vào ngày nào hằng năm?', options: { A: 'Mồng 5 tháng Giêng âm lịch', B: 'Mồng 10 tháng Ba âm lịch', C: 'Ngày 30 tháng 4 dương lịch', D: 'Rằm tháng giêng âm lịch' }, answer: 'B' },
+          { id: 'ls_19', topic: 'cd2', num: 19, type: 'mcq', question: 'Lễ giỗ Tổ Hùng Vương là dịp để nhân dân ta thể hiện điều gì?', options: { A: 'Kỉ niệm ngày mở hội đua thuyền trên biển', B: 'Tổng kết mùa thu hoạch lúa đồng bằng', C: 'Tưởng nhớ các bậc hiền tài', D: 'Tưởng nhớ công ơn dựng nước của các vua Hùng' }, answer: 'D' },
+          { id: 'ls_20', topic: 'cd2', num: 20, type: 'mcq', question: 'Nghi thức quan trọng nhất trong lễ giỗ Tổ Hùng Vương là gì?', options: { A: 'Hội thi đua thuyền trên sông', B: 'Hội thi thả diều truyền thống', C: 'Lễ rước kiệu vua và lễ dâng hương', D: 'Lễ vinh quy bái tổ' }, answer: 'C' },
+          { id: 'ls_21', topic: 'cd2', num: 21, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Tên hai dòng sông lớn ở vùng Trung du và miền núi phía Bắc:', itemsB: [{ id: '1', text: '1. Sông Đà' }, { id: '2', text: '2. Sông Hồng' }, { id: '3', text: '3. Sông Lô' }, { id: '4', text: '4. Sông Thái Bình' }], answer: ['1', '3'], answerText: 'A nối với 1 (Sông Đà) và 3 (Sông Lô).' },
+          { id: 'ls_22', topic: 'cd2', num: 22, type: 'fill_blank', question: 'Chọn từ thích hợp trong ngoặc đơn điền vào chỗ chấm (nhọn, tròn, dốc, thoải):', template: 'Vùng trung du có các đồi đỉnh (1) ___, sườn (2) ___, nằm chuyển tiếp giữa vùng núi và đồng bằng.', wordBank: ['nhọn', 'tròn', 'dốc', 'thoải'], answers: ['tròn', 'thoải'] },
+          { id: 'ls_23', topic: 'cd2', num: 23, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Tên hai nơi có ruộng bậc thang nổi tiếng ở vùng Trung du và miền núi phía Bắc:', itemsB: [{ id: '1', text: '1. Đồng Tháp Mười' }, { id: '2', text: '2. U Minh Thượng' }, { id: '3', text: '3. Mù Cang Chải' }, { id: '4', text: '4. Sa Pa' }], answer: ['3', '4'], answerText: 'A nối với 3 (Mù Cang Chải) và 4 (Sa Pa).' },
+          { id: 'ls_24', topic: 'cd2', num: 24, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc đơn điền vào chỗ chấm (ít dân, đông dân, đồng bằng, trung du):', template: 'Trung du và miền núi phía Bắc có diện tích rộng, (1) ___; miền núi dân cư thưa thớt, khu vực (2) ___ đông đúc hơn.', wordBank: ['ít dân', 'đông dân', 'đồng bằng', 'trung du'], answers: ['ít dân', 'trung du'] },
+          { id: 'ls_25', topic: 'cd2', num: 25, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Tên hai nhà máy thuỷ điện lớn ở vùng Trung du và miền núi phía Bắc:', itemsB: [{ id: '1', text: '1. Thuỷ điện Hoà Bình' }, { id: '2', text: '2. Thuỷ điện Trị An' }, { id: '3', text: '3. Thuỷ điện Sơn La' }, { id: '4', text: '4. Thuỷ điện Yaly' }], answer: ['1', '3'], answerText: 'A nối với 1 (Thuỷ điện Hoà Bình) và 3 (Thuỷ điện Sơn La).' },
+          { id: 'ls_26', topic: 'cd2', num: 26, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Nét văn hoá tiêu biểu của vùng Trung du và miền núi phía Bắc:', itemsB: [{ id: '1', text: '1. Lễ hội Lồng Tồng' }, { id: '2', text: '2. Đờn ca tài tử' }, { id: '3', text: '3. Múa Xoè Thái' }, { id: '4', text: '4. Hát Bội' }], answer: ['1', '3'], answerText: 'A nối với 1 (Lễ hội Lồng Tồng) và 3 (Múa Xoè Thái).' },
+          { id: 'ls_27', topic: 'cd2', num: 27, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc đơn điền vào chỗ chấm (cày ruộng, Xuống đồng):', template: 'Lễ hội Lồng Tồng (còn gọi là hội (1) ___) là lễ hội truyền thống của người Tày, Nùng, có nghi thức quan trọng là (2) ___.', wordBank: ['cày ruộng', 'Xuống đồng'], answers: ['Xuống đồng', 'cày ruộng'] },
+          { id: 'ls_28', topic: 'cd2', num: 28, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Công trình tiêu biểu trong khu di tích Đền Hùng:', itemsB: [{ id: '1', text: '1. Đền Thượng' }, { id: '2', text: '2. Khuê Văn Các' }, { id: '3', text: '3. Đền Trung' }, { id: '4', text: '4. Chùa Một Cột' }], answer: ['1', '3'], answerText: 'A nối với 1 (Đền Thượng) và 3 (Đền Trung).' },
+          { id: 'ls_29', topic: 'cd2', num: 29, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc đơn điền vào chỗ chấm (rước kiệu, rước cờ, Hát Then, Hát Xoan):', template: 'Nghi thức quan trọng nhất trong lễ giỗ Tổ Hùng Vương là lễ (1) ___ vua và lễ dâng hương. Phần hội có các hoạt động như: thi gói bánh chưng, giã bánh giầy, (2) ___ và đấu vật.', wordBank: ['rước kiệu', 'rước cờ', 'Hát Then', 'Hát Xoan'], answers: ['rước kiệu', 'Hát Xoan'] },
+          { id: 'ls_30', topic: 'cd2', num: 30, type: 'matching', question: 'Nối tên truyền thuyết thời Hùng Vương ở cột A với nội dung, ý nghĩa tương ứng ở cột B:', leftItems: [{ id: '1', text: '1. Con Rồng cháu Tiên' }, { id: '2', text: '2. Bánh chưng, bánh giầy' }], rightItems: [{ id: 'a', text: 'a) Giải thích nguồn gốc dân tộc Việt Nam cùng chung bọc trăm trứng, đoàn kết anh em' }, { id: 'b', text: 'b) Tôn vinh hạt gạo, lòng hiếu thảo và tục gói bánh ngày Tết thờ cúng Tổ tiên' }], answer: { '1': 'a', '2': 'b' }, answerText: '1 - a; 2 - b' },
+
+          // CHỦ ĐỀ 3 - PHẦN 1 (32 CÂU)
+          { id: 'ls_31', topic: 'cd3_1', num: 1, type: 'mcq', question: 'Vùng Đồng bằng Bắc Bộ do phù sa của hệ thống sông nào bồi đắp?', options: { A: 'Sông Mã và sông Cả', B: 'Sông Ba và sông Thu Bồn', C: 'Sông Cửu Long', D: 'Sông Hồng và sông Thái Bình' }, answer: 'D' },
+          { id: 'ls_32', topic: 'cd3_1', num: 2, type: 'mcq', question: 'Loại đất chính chiếm diện tích lớn nhất ở Đồng bằng Bắc Bộ là:', options: { A: 'Đất phe-ra-lít', B: 'Đất phù sa màu mỡ', C: 'Đất cát pha ven biển', D: 'Đất đá vôi' }, answer: 'B' },
+          { id: 'ls_33', topic: 'cd3_1', num: 3, type: 'mcq', question: 'Đồng bằng Bắc Bộ là vùng trồng lúa lớn thứ mấy của nước ta?', options: { A: 'Lớn nhất cả nước', B: 'Lớn thứ hai cả nước', C: 'Lớn thứ ba cả nước', D: 'Lớn thứ tư cả nước' }, answer: 'B' },
+          { id: 'ls_34', topic: 'cd3_1', num: 4, type: 'mcq', question: 'Làng nghề Bát Tràng (Hà Nội) nổi tiếng với nghề thủ công nào?', options: { A: 'Đúc đồng', B: 'Thêu ren', C: 'Chạm bạc', D: 'Làm đồ gốm, sứ' }, answer: 'D' },
+          { id: 'ls_35', topic: 'cd3_1', num: 5, type: 'mcq', question: 'Hình ảnh nào đặc trưng cho làng quê truyền thống Đồng bằng Bắc Bộ?', options: { A: 'Nhà rông cao vút Tây Nguyên', B: 'Chợ nổi sông rạch Nam Bộ', C: 'Bản làng sườn núi cao mây phủ', D: 'Luỹ tre xanh, cổng làng, cây đa, giếng nước, sân đình' }, answer: 'D' },
+          { id: 'ls_36', topic: 'cd3_1', num: 6, type: 'mcq', question: 'Ngày nay, nhà ở của người dân ở vùng Đồng bằng Bắc Bộ có sự thay đổi như thế nào?', options: { A: 'Giữ nguyên hoàn toàn kiến trúc truyền thống và không có sự thay đổi.', B: 'Chỉ xây dựng các loại nhà sàn bằng gỗ lớn ở khu vực sâu trong làng.', C: 'Thay đổi theo hướng hiện đại và tiện nghi hơn.', D: 'Toàn bộ nhà dân đều được chuyển thành nhà cao tầng khép kín như thành phố lớn.' }, answer: 'C' },
+          { id: 'ls_37', topic: 'cd3_1', num: 7, type: 'mcq', question: 'Sông Hồng bắt nguồn từ nước nào?', options: { A: 'Cam-pu-chia', B: 'Trung Quốc', C: 'Thái Lan', D: 'Lào' }, answer: 'B' },
+          { id: 'ls_38', topic: 'cd3_1', num: 8, type: 'mcq', question: 'Trống đồng đẹp, tiêu biểu cho văn minh sông Hồng là trống đồng nào?', options: { A: 'Trống đồng Ngọc Lũ', B: 'Trống đồng Hoàng Hạ', C: 'Trống đồng Cổ Loa', D: 'Trống đồng Sông Đà' }, answer: 'A' },
+          { id: 'ls_39', topic: 'cd3_1', num: 9, type: 'mcq', question: 'Vua Lý Thái Tổ dời đô về thành Đại La và đổi tên thành Thăng Long năm nào?', options: { A: 'Năm 938', B: 'Năm 1010', C: 'Năm 1428', D: 'Năm 1831' }, answer: 'B' },
+          { id: 'ls_40', topic: 'cd3_1', num: 10, type: 'mcq', question: 'Tên gọi “Thăng Long” có ý nghĩa là gì?', options: { A: 'Rồng bay lên', B: 'Vùng đất bằng phẳng', C: 'Thành phố vì hoà bình', D: 'Kinh đô phía đông' }, answer: 'A' },
+          { id: 'ls_41', topic: 'cd3_1', num: 11, type: 'mcq', question: 'Công trình nào ở Văn Miếu – Quốc Tử Giám được chọn làm biểu tượng Hà Nội năm 1999?', options: { A: 'Cổng Văn Miếu', B: 'Khuê Văn Các', C: 'Nhà Tiền Đường', D: 'Điện Đại Thành' }, answer: 'B' },
+          { id: 'ls_42', topic: 'cd3_1', num: 12, type: 'mcq', question: 'Văn Miếu – Quốc Tử Giám hiện còn lưu giữ bao nhiêu bia đá Tiến sĩ?', options: { A: '54 tấm bia', B: '72 tấm bia', C: '82 tấm bia', D: '100 tấm bia' }, answer: 'C' },
+          { id: 'ls_43', topic: 'cd3_1', num: 13, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Đặc điểm địa hình vùng Đồng bằng Bắc Bộ:', itemsB: [{ id: '1', text: '1. Phần lớn tương đối bằng phẳng' }, { id: '2', text: '2. Độ cao trung bình trên 25 m' }, { id: '3', text: '3. Các cao nguyên xếp tầng rộng lớn' }, { id: '4', text: '4. Còn có địa hình đồi núi thấp' }], answer: ['1', '4'], answerText: 'A nối với 1 và 4.' },
+          { id: 'ls_44', topic: 'cd3_1', num: 14, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc đơn để điền vào chỗ chấm (thấp, cao, bằng phẳng):', template: 'Địa hình vùng Đồng bằng Bắc Bộ phần lớn tương đối (1) ___. Bên cạnh đó, vùng còn có địa hình đồi núi (2) ___, tập trung chủ yếu ở phía đông bắc.', wordBank: ['thấp', 'cao', 'bằng phẳng'], answers: ['bằng phẳng', 'thấp'] },
+          { id: 'ls_45', topic: 'cd3_1', num: 15, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Đặc điểm tự nhiên tiêu biểu của Đồng bằng Bắc Bộ:', itemsB: [{ id: '1', text: '1. Toàn bộ là cao nguyên bazan' }, { id: '2', text: '2. Đất phù sa màu mỡ' }, { id: '3', text: '3. Khí hậu nhiệt đới gió mùa' }, { id: '4', text: '4. Rừng rụng lá mùa khô' }], answer: ['2', '3'], answerText: 'A nối với 2 và 3.' },
+          { id: 'ls_46', topic: 'cd3_1', num: 16, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc đơn để điền vào chỗ chấm (dày đặc, thưa thớt, điều hoà):', template: 'Vùng Đồng bằng Bắc Bộ có mạng lưới sông ngòi (1) ___; các sông lớn có lưu lượng nước thay đổi theo mùa và được đắp đê để (2) ___ nước lũ.', wordBank: ['dày đặc', 'thưa thớt', 'điều hoà'], answers: ['dày đặc', 'điều hoà'] },
+          { id: 'ls_47', topic: 'cd3_1', num: 17, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Tên hai làng nghề thủ công truyền thống ở vùng Đồng bằng Bắc Bộ:', itemsB: [{ id: '1', text: '1. Làng đúc đồng Đại Bái' }, { id: '2', text: '2. Làng gốm Bửu Long' }, { id: '3', text: '3. Làng thêu ren Văn Lâm' }, { id: '4', text: '4. Làng chiếu lùng' }], answer: ['1', '3'], answerText: 'A nối với 1 (Làng đúc đồng Đại Bái) và 3 (Làng thêu ren Văn Lâm).' },
+          { id: 'ls_48', topic: 'cd3_1', num: 18, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc đơn để điền vào chỗ chấm (đông đúc, thưa thớt, Mường, Kinh):', template: 'Đồng bằng Bắc Bộ có dân cư tập trung (1) ___ nhất cả nước, chủ yếu là người (2) ___ cùng một số dân tộc khác.', wordBank: ['đông đúc', 'thưa thớt', 'Mường', 'Kinh'], answers: ['đông đúc', 'Kinh'] },
+          { id: 'ls_49', topic: 'cd3_1', num: 19, type: 'fill_blank', question: 'Điền tiếp 2 công việc còn thiếu trong quy trình trồng lúa nước ở vùng Đồng bằng Bắc Bộ (Gieo mạ, Cấy lúa, Tuốt lúa, Thu hoạch lúa) vào chỗ chấm:', template: 'Bước 1: Làm đất → Bước 2: (1) ___ → Bước 3: Chăm sóc lúa → Bước 4: (2) ___.', wordBank: ['Gieo mạ', 'Cấy lúa', 'Tuốt lúa', 'Thu hoạch lúa'], answers: ['Cấy lúa', 'Thu hoạch lúa'] },
+          { id: 'ls_50', topic: 'cd3_1', num: 20, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Tên hai lễ hội truyền thống lớn ở Đồng bằng Bắc Bộ:', itemsB: [{ id: '1', text: '1. Hội Lim' }, { id: '2', text: '2. Lễ hội Lồng Tồng' }, { id: '3', text: '3. Lễ hội Cầu bông' }, { id: '4', text: '4. Hội chùa Hương' }], answer: ['1', '4'], answerText: 'A nối với 1 (Hội Lim) và 4 (Hội chùa Hương).' },
+          { id: 'ls_51', topic: 'cd3_1', num: 21, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc đơn để điền vào chỗ chấm (treo hình, thờ cúng, ba gian, bốn gian):', template: 'Trước đây, người dân vùng Đồng bằng Bắc Bộ thường ở trong những ngôi nhà có (1) ___ hoặc năm gian, lợp lá hoặc ngói. Gian chính giữa là nơi (2) ___ tổ tiên và tiếp khách.', wordBank: ['treo hình', 'thờ cúng', 'ba gian', 'bốn gian'], answers: ['ba gian', 'thờ cúng'] },
+          { id: 'ls_52', topic: 'cd3_1', num: 22, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Công trình quen thuộc trong làng quê Bắc Bộ:', itemsB: [{ id: '1', text: '1. Tháp Chăm' }, { id: '2', text: '2. Nhà rông Tây Nguyên' }, { id: '3', text: '3. Cổng làng, đình làng' }, { id: '4', text: '4. Giếng nước, sân đình' }], answer: ['3', '4'], answerText: 'A nối với 3 và 4.' },
+          { id: 'ls_53', topic: 'cd3_1', num: 23, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Thành tựu tiêu biểu của văn minh sông Hồng:', itemsB: [{ id: '1', text: '1. Trống đồng Đông Sơn' }, { id: '2', text: '2. Kim tự tháp Ai Cập' }, { id: '3', text: '3. Thành Cổ Loa' }, { id: '4', text: '4. Vạn Lý Trường Thành' }], answer: ['1', '3'], answerText: 'A nối với 1 (Trống đồng Đông Sơn) và 3 (Thành Cổ Loa).' },
+          { id: 'ls_54', topic: 'cd3_1', num: 24, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc đơn điền vào chỗ chấm để mô tả đời sống vật chất của người Việt cổ (nhà sàn, nhà lá, thuyền, ghe):', template: 'Nguồn lương thực chính của cư dân Việt cổ là gạo, chủ yếu là gạo nếp. Người Việt cổ ở (1) ___, phương tiện đi lại chủ yếu bằng (2) ___.', wordBank: ['nhà sàn', 'nhà lá', 'thuyền', 'ghe'], answers: ['nhà sàn', 'thuyền'] },
+          { id: 'ls_55', topic: 'cd3_1', num: 25, type: 'matching', question: 'Nối tên nhà nước ở cột A với vị vua đứng đầu tương ứng ở cột B:', leftItems: [{ id: '1', text: '1. Nhà nước Văn Lang' }, { id: '2', text: '2. Nhà nước Âu Lạc' }], rightItems: [{ id: 'a', text: 'a) An Dương Vương đứng đầu, xây dựng thành Cổ Loa ba vòng khép kín' }, { id: 'b', text: 'b) Hùng Vương đứng đầu, giúp việc có Lạc hầu, Lạc tướng' }], answer: { '1': 'b', '2': 'a' }, answerText: '1 - b ; 2 - a.' },
+          { id: 'ls_56', topic: 'cd3_1', num: 26, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Tên gọi lịch sử của Thăng Long – Hà Nội:', itemsB: [{ id: '1', text: '1. Phú Xuân' }, { id: '2', text: '2. Đông Đô' }, { id: '3', text: '3. Gia Định' }, { id: '4', text: '4. Đông Quan, Đông Kinh' }], answer: ['2', '4'], answerText: 'A nối với 2 (Đông Đô) và 4 (Đông Quan, Đông Kinh).' },
+          { id: 'ls_57', topic: 'cd3_1', num: 27, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc đơn điền vào chỗ chấm (lịch sử, văn hiến, Lê Lợi, Hoàng Diệu):', template: 'Thăng Long – Hà Nội là mảnh đất (1) ___, gắn với những câu chuyện về Thăng Long tứ trấn, truyền thuyết (2) ___ trả gươm báu cho Rùa Vàng sau khi đánh thắng giặc Minh.', wordBank: ['lịch sử', 'văn hiến', 'Lê Lợi', 'Hoàng Diệu'], answers: ['văn hiến', 'Lê Lợi'] },
+          { id: 'ls_58', topic: 'cd3_1', num: 28, type: 'matching', question: 'Nối tên sự kiện lịch sử gắn với Thăng Long – Hà Nội ở cột A với mốc thời gian tương ứng ở cột B:', leftItems: [{ id: '1', text: '1. Bác Hồ đọc Tuyên ngôn Độc lập' }, { id: '2', text: '2. Chiến thắng “Điện Biên Phủ trên không”' }], rightItems: [{ id: 'a', text: 'a) Cuối tháng 12 – 1972 (12 ngày đêm chống B52 Mỹ)' }, { id: 'b', text: 'b) Ngày 2 – 9 – 1945 tại Quảng trường Ba Đình' }], answer: { '1': 'b', '2': 'a' }, answerText: '1 - b ; 2 - a' },
+          { id: 'ls_59', topic: 'cd3_1', num: 29, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Công trình tiêu biểu trong khu di tích Văn Miếu – Quốc Tử Giám:', itemsB: [{ id: '1', text: '1. Tháp Rùa' }, { id: '2', text: '2. Khuê Văn Các' }, { id: '3', text: '3. Khu Thái Học (Quốc Tử Giám)' }, { id: '4', text: '4. Cầu Long Biên' }], answer: ['2', '3'], answerText: 'A nối với 2 (Khuê Văn Các) và 3 (Khu Thái Học).' },
+          { id: 'ls_60', topic: 'cd3_1', num: 30, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc đơn điền vào chỗ chấm (Hoa Lư, Đại La, Cổ Loa):', template: 'Năm 1010, vua Lý Thái Tổ quyết định dời kinh đô từ (1) ___ về thành (2) ___ và đổi tên là Thăng Long.', wordBank: ['Hoa Lư', 'Đại La', 'Cổ Loa'], answers: ['Hoa Lư', 'Đại La'] },
+          { id: 'ls_61', topic: 'cd3_1', num: 31, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Chức năng của Văn Miếu và Quốc Tử Giám:', itemsB: [{ id: '1', text: '1. Văn Miếu: thờ Khổng Tử và các học trò của ông.' }, { id: '2', text: '2. Văn Miếu: nơi luyện tập võ nghệ và thi đấu vật.' }, { id: '3', text: '3. Quốc Tử Giám: nơi học tập của hoàng tử, con gia đình quý tộc, quan lại và những người giỏi trong nước.' }, { id: '4', text: '4. Quốc Tử Giám: trung tâm chế tạo binh khí và áo giáp.' }], answer: ['1', '3'], answerText: 'A nối với 1 và 3.' },
+          { id: 'ls_62', topic: 'cd3_1', num: 32, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Giá trị lịch sử của Văn Miếu – Quốc Tử Giám:', itemsB: [{ id: '1', text: '1. Là thương cảng buôn bán sầm uất nhất' }, { id: '2', text: '2. Là trường đại học đầu tiên của nước ta.' }, { id: '3', text: '3. Là pháo đài quân sự bảo vệ vùng biên giới' }, { id: '4', text: '4. Là nơi thờ các bậc hiền tài và tôn vinh đạo học.' }], answer: ['2', '4'], answerText: 'A nối với 2 và 4.' },
+
+          // CHỦ ĐỀ 3 - PHẦN 2 (20 CÂU)
+          { id: 'ls_63', topic: 'cd3_2', num: 1, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S — Thuận lợi của địa hình và sông ngòi vùng Đồng bằng Bắc Bộ:', statements: [{ id: 'a', text: 'a. Thuận lợi cho cư trú, giao thông đường bộ, đường thuỷ, cung cấp nước và phù sa cho sản xuất nông nghiệp.', answer: 'Đ' }, { id: 'b', text: 'b. Thuận lợi để xây dựng các nhà máy thuỷ điện công suất lớn nhất cả nước và phát triển du lịch trượt tuyết.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'ls_64', topic: 'cd3_2', num: 2, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Thiên nhiên ở vùng Đồng bằng Bắc Bộ đang có một số vấn đề cần quan tâm:', itemsB: [{ id: '1', text: '1. Khô hạn kéo dài và thiếu nước ngọt vào mùa khô.' }, { id: '2', text: '2. Đất bạc màu, nguồn nước và không khí bị ô nhiễm.' }, { id: '3', text: '3. Cát bay, cát chảy lấn chiếm đất nông nghiệp.' }, { id: '4', text: '4. Sinh vật tự nhiên suy giảm và ảnh hưởng của biến đổi khí hậu.' }], answer: ['2', '4'], answerText: 'A nối với 2 và 4.' },
+          { id: 'ls_65', topic: 'cd3_2', num: 3, type: 'fill_blank', question: 'Điền từ ngữ thích hợp vào chỗ chấm để nêu khó khăn của khí hậu vùng Đồng bằng Bắc Bộ:', template: 'Vào mùa đông, nhiệt độ của vùng Đồng bằng Bắc Bộ (1) ___, ảnh hưởng đến sự sinh trưởng của cây trồng, vật nuôi và sức khoẻ của con người. Vào mùa hạ, thường có mưa lớn, bão và (2) ___ gây thiệt hại về người và tài sản.', wordBank: ['xuống thấp', 'tăng cao', 'ngập lụt', 'hạn hán'], answers: ['xuống thấp', 'ngập lụt'] },
+          { id: 'ls_66', topic: 'cd3_2', num: 4, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S — Mục đích người dân vùng Đồng bằng Bắc Bộ đắp hệ thống đê dọc hai bên bờ sông:', statements: [{ id: 'a', text: 'a. Để ngăn nước biển tràn vào các cao nguyên và xây dựng các nhà máy thuỷ điện bậc thang.', answer: 'S' }, { id: 'b', text: 'b. Để ngăn lũ lụt khi nước sông dâng cao và giúp người dân trồng lúa được nhiều vụ trong năm.', answer: 'Đ' }], answerText: 'a - S ; b - Đ' },
+          { id: 'ls_67', topic: 'cd3_2', num: 5, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Điều kiện thuận lợi trồng lúa nước ở Đồng bằng Bắc Bộ:', itemsB: [{ id: '1', text: '1. Khí hậu mát mẻ quanh năm' }, { id: '2', text: '2. Đất phù sa màu mỡ, nguồn nước dồi dào' }, { id: '3', text: '3. Địa hình toàn núi đá vôi' }, { id: '4', text: '4. Người dân giàu kinh nghiệm trồng lúa' }], answer: ['2', '4'], answerText: 'A nối với 2 và 4.' },
+          { id: 'ls_68', topic: 'cd3_2', num: 6, type: 'fill_blank', question: 'Điền số hoặc từ ngữ thích hợp vào chỗ chấm để hoàn chỉnh đoạn mô tả hệ thống đê sông Hồng:', template: 'Đê sông Hồng là hệ thống đê lớn nhất nước ta với chiều dài hơn (1) ___ km. Đê được đắp bằng đất thành những đường cao, to dọc hai bên bờ sông để ngăn (2) ___.', wordBank: ['1 000', '500', 'lũ lụt', 'nước mặn'], answers: ['1 000', 'lũ lụt'], altAnswers: [['1000', '1 000', '1.000'], ['lũ lụt', 'lũ']] },
+          { id: 'ls_69', topic: 'cd3_2', num: 7, type: 'fill_blank', question: 'Điền từ ngữ thích hợp vào chỗ chấm:', template: 'Nhờ đất phù sa màu mỡ và kinh nghiệm canh tác lâu đời, Đồng bằng Bắc Bộ là vùng trồng (1) ___ lớn thứ hai cả nước và có năng suất (2) ___ nhất cả nước.', wordBank: ['lúa', 'ngô', 'cao', 'thấp'], answers: ['lúa', 'cao'] },
+          { id: 'ls_70', topic: 'cd3_2', num: 8, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S — So sánh nhà ở ngày nay với nhà ở truyền thống của người dân vùng Đồng bằng Bắc Bộ:', statements: [{ id: 'a', text: 'a. Ngày nay, tất cả người dân Đồng bằng Bắc Bộ đều chuyển sang ở nhà sàn bằng tre, nứa trên núi cao.', answer: 'S' }, { id: 'b', text: 'b. Nhà ở của người dân vùng Đồng bằng Bắc Bộ ngày nay được xây dựng kiên cố theo hướng hiện đại, nhiều tầng và tiện nghi hơn.', answer: 'Đ' }], answerText: 'a - S ; b - Đ' },
+          { id: 'ls_71', topic: 'cd3_2', num: 9, type: 'matching', question: 'Nối tên địa danh, lễ hội ở cột A với nét văn hoá tương ứng ở cột B:', leftItems: [{ id: '1', text: '1. Làng cổ Đường Lâm (Hà Nội)' }, { id: '2', text: '2. Lễ hội Cổ Loa (Hà Nội)' }], rightItems: [{ id: 'a', text: 'a) Nổi tiếng với cổng làng cổ kính bên gốc đa và ao làng' }, { id: 'b', text: 'b) Trò chơi cờ người độc đáo trong lễ hội mùa xuân' }], answer: { '1': 'a', '2': 'b' }, answerText: '1 - a ; 2 - b.' },
+          { id: 'ls_72', topic: 'cd3_2', num: 10, type: 'fill_blank', question: 'Điền từ ngữ thích hợp vào chỗ chấm để mô tả lễ hội truyền thống ở vùng Đồng bằng Bắc Bộ:', template: 'Các lễ hội ở vùng Đồng bằng Bắc Bộ thường được tổ chức vào (1) ___. Trong các lễ hội, người dân thường mặc trang phục truyền thống, tổ chức tế lễ trang trọng và tham gia nhiều trò chơi (2) ___.', wordBank: ['mùa xuân', 'mùa hạ', 'dân gian', 'hiện đại'], answers: ['mùa xuân', 'dân gian'] },
+          { id: 'ls_73', topic: 'cd3_2', num: 11, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S — Hoa văn trên trống đồng Ngọc Lũ cho thấy:', statements: [{ id: 'a', text: 'a. Người Việt cổ sống du mục trên các thảo nguyên khô hạn và chưa biết trồng trọt.', answer: 'S' }, { id: 'b', text: 'b. Người Việt cổ có đời sống sản xuất nông nghiệp lúa nước phát triển, gắn bó với sông nước và đời sống tinh thần phong phú, vui tươi.', answer: 'Đ' }], answerText: 'a - S ; b - Đ' },
+          { id: 'ls_74', topic: 'cd3_2', num: 12, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Biểu hiện đời sống của người Việt cổ:', itemsB: [{ id: '1', text: '1. Sống du mục, chăn nuôi gia súc trên các vùng thảo nguyên' }, { id: '2', text: '2. Trồng lúa nước, trồng dâu nuôi tằm, dệt vải' }, { id: '3', text: '3. Thờ thần linh, đặc biệt là thần Mặt Trời, Mặt Trăng' }, { id: '4', text: '4. Thờ tổ tiên, thờ thần Sông, thần Núi' }], answer: ['2', '4'], answerText: 'A nối với 2 và 4.' },
+          { id: 'ls_75', topic: 'cd3_2', num: 13, type: 'fill_blank', question: 'Điền từ ngữ thích hợp vào chỗ chấm để hoàn chỉnh nhận xét về sông Hồng hiện nay:', template: 'Sông Hồng mang lại nguồn nước và lượng (1) ___ màu mỡ cho sản xuất, đời sống. Tuy nhiên, dòng sông đang chịu tác động của tình trạng nguồn nước bị (2) ___ và sạt lở bờ sông nên chúng ta cần chung tay bảo vệ dòng sông.', wordBank: ['phù sa', 'khoáng sản', 'ô nhiễm', 'đóng băng'], answers: ['phù sa', 'ô nhiễm'] },
+          { id: 'ls_76', topic: 'cd3_2', num: 14, type: 'fill_blank', question: 'Điền từ ngữ thích hợp vào chỗ chấm:', template: 'Nhà nước đầu tiên của nước ta là nhà nước (1) ___ đóng đô ở Phong Châu; tiếp nối là nhà nước (2) ___ do Thục Phán An Dương Vương lập ra, đóng đô ở Cổ Loa.', wordBank: ['Văn Lang', 'Âu Lạc', 'Đại Việt', 'Vạn Xuân'], answers: ['Văn Lang', 'Âu Lạc'] },
+          { id: 'ls_77', topic: 'cd3_2', num: 15, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S — Lí do chọn Đại La làm kinh đô:', statements: [{ id: 'a', text: 'a. Ở giữa khu vực trời đất, được thế rồng cuộn hổ ngồi, đất rộng mà bằng phẳng, cao mà sáng sủa, thuận tiện cho muôn dân.', answer: 'Đ' }, { id: 'b', text: 'b. Nằm sát vùng biên giới xa xôi phía Bắc thuận lợi giao lưu buôn bán với các nước láng giềng.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'ls_78', topic: 'cd3_2', num: 16, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Vai trò nổi bật của Thủ đô Hà Nội:', itemsB: [{ id: '1', text: '1. Trung tâm chính trị, cơ quan đầu não cả nước' }, { id: '2', text: '2. Nơi diễn ra nhiều sự kiện lịch sử quan trọng' }, { id: '3', text: '3. Trung tâm văn hoá, giáo dục, kinh tế lớn' }, { id: '4', text: '4. Nơi tiếp giáp với nhiều tỉnh' }], answer: ['1', '3'], answerText: 'A nối với 1 và 3.' },
+          { id: 'ls_79', topic: 'cd3_2', num: 17, type: 'fill_blank', question: 'Điền từ ngữ thích hợp vào chỗ chấm để hoàn chỉnh đoạn thông tin sau:', template: 'Ngày 2 – 9 – 1945, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đã đọc bản (1) ___, khai sinh ra nước Việt Nam Dân chủ Cộng hoà. Ngày 16 – 7 – 1999, Hà Nội được UNESCO trao tặng danh hiệu “Thành phố vì (2) ___”.', wordBank: ['Tuyên ngôn Độc lập', 'Bình Ngô đại cáo', 'hoà bình', 'tương lai'], answers: ['Tuyên ngôn Độc lập', 'hoà bình'] },
+          { id: 'ls_80', topic: 'cd3_2', num: 18, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S — Câu “Hiền tài là nguyên khí quốc gia” khẳng định:', statements: [{ id: 'a', text: 'a. Người hiền tài có vai trò vô cùng quan trọng đối với sự hưng thịnh của đất nước, nhằm tôn vinh người đỗ đạt và khuyến khích tinh thần hiếu học.', answer: 'Đ' }, { id: 'b', text: 'b. Chỉ có con cháu vua chúa mới được phép đi học và thi cử trong triều đình.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'ls_81', topic: 'cd3_2', num: 19, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Hoạt động, ý nghĩa tôn vinh hiếu học tại Văn Miếu – Quốc Tử Giám:', itemsB: [{ id: '1', text: '1. Dựng bia ghi danh Tiến sĩ' }, { id: '2', text: '2. Cuộc thi Trạng nguyên nhỏ tuổi' }, { id: '3', text: '3. Xây dựng đình thờ Thành hoàng' }, { id: '4', text: '4. Tổ chức đua thuyền rồng' }], answer: ['1', '2'], answerText: 'A nối với 1 và 2.' },
+          { id: 'ls_82', topic: 'cd3_2', num: 20, type: 'fill_blank', question: 'Điền từ ngữ thích hợp vào chỗ chấm để hoàn chỉnh đoạn thông tin sau:', template: 'Văn Miếu – Quốc Tử Giám là nơi tôn vinh truyền thống (1) ___ và tư tưởng coi trọng hiền tài là (2) ___ quốc gia của dân tộc Việt Nam.', wordBank: ['hiếu học', 'yêu nước', 'nguyên khí', 'sức mạnh'], answers: ['hiếu học', 'nguyên khí'] }
+        ]
+      },
+      {
+        id: 'khoahoc',
+        name: 'Khoa học',
+        shortName: 'Khoa học',
+        icon: '🔬',
+        topics: [
+          { id: 'kh_chat', label: 'Chủ đề 1: Chất (36 câu)' },
+          { id: 'kh_nl1', label: 'Chủ đề 2: Năng lượng - P1 (30 câu)' },
+          { id: 'kh_nl3', label: 'Chủ đề 2: Năng lượng - P3 (11 câu)' },
+          { id: 'kh_tvdv', label: 'Chủ đề 3: Thực vật & Động vật (8 câu)' }
+        ],
+        questions: [
+          // CHỦ ĐỀ 1: CHẤT (36 CÂU)
+          { id: 'kh_1', topic: 'kh_chat', num: 1, type: 'mcq', question: 'Nước có những tính chất:', options: { a: 'Có màu trắng, có mùi thơm, vị ngọt.', b: 'Không màu, không mùi, không vị.', c: 'Không có hình dạng nhất định, hòa tan một số chất.', d: 'Không màu, không mùi, không vị, không có hình dạng nhất định và hòa tan được một số chất,...' }, answer: 'd' },
+          { id: 'kh_2', topic: 'kh_chat', num: 2, type: 'mcq', question: 'Đặc điểm nào sau đây đúng với nước sạch?', options: { a: 'Không màu nhưng có vị ngọt.', b: 'Có màu trắng và có mùi.', c: 'Có màu xanh và không mùi.', d: 'Không màu, không mùi, không vị.' }, answer: 'd' },
+          { id: 'kh_3', topic: 'kh_chat', num: 3, type: 'mcq', question: 'Nước có thể chảy theo hướng nào?', options: { a: 'Từ cao xuống thấp', b: 'Từ thấp lên cao', c: 'Từ trái sang phải', d: 'Từ phải sang trái' }, answer: 'a' },
+          { id: 'kh_4', topic: 'kh_chat', num: 4, type: 'mcq', question: 'Ở nước ta, ngành sản xuất nào sau đây sử dụng nhiều nước nhất (chiếm khoảng 2/3 nhu cầu sử dụng của cả nước)?', options: { a: 'Ngành Nông nghiệp.', b: 'Ngành Giao thông vận tải.', c: 'Ngành Du lịch và khách sạn.', d: 'Ngành Khai thác khoáng sản.' }, answer: 'a' },
+          { id: 'kh_5', topic: 'kh_chat', num: 5, type: 'mcq', visual: 'sci_states', question: 'Quan sát và xác định các thể của nước trong mỗi hình:', options: { a: '(1) khí, (2) rắn, (3) lỏng', b: '(1) rắn, (2) lỏng, (3) khí', c: '(1) lỏng, (2) rắn, (3) khí', d: '(1) lỏng, (2) khí, (3) rắn' }, answer: 'c' },
+          { id: 'kh_6', topic: 'kh_chat', num: 6, type: 'mcq', visual: 'sci_freeze', question: 'Nước đã chuyển từ thể nào sang thể nào trong hình sau?', options: { a: 'Thể lỏng sang thể rắn', b: 'Thể rắn sang thể khí', c: 'Thể khí sang thể lỏng', d: 'Thể khí sang thể rắn' }, answer: 'a' },
+          { id: 'kh_7', topic: 'kh_chat', num: 7, type: 'mcq', question: 'Hiện tượng que kem hoặc viên nước đá lấy ra khỏi tủ lạnh chuyển từ thể rắn sang thể lỏng được gọi là gì?', options: { a: 'Sự nóng chảy.', b: 'Sự đông đặc.', c: 'Sự bay hơi.', d: 'Sự ngưng tụ.' }, answer: 'a' },
+          { id: 'kh_8', topic: 'kh_chat', num: 8, type: 'mcq', question: 'Vòng tuần hoàn của nước trong thiên nhiên diễn ra như thế nào?', options: { a: 'Nước → hơi nước → mưa → nước', b: 'Nước → hơi nước → mây → mưa → nước', c: 'Mây → hơi nước → mưa → nước', d: 'Nước → hơi nước → mây → mưa' }, answer: 'b' },
+          { id: 'kh_9', topic: 'kh_chat', num: 9, type: 'mcq', question: 'Nguồn nước bị ô nhiễm thường có đặc điểm nào sau đây?', options: { a: 'Trong suốt, không màu, không mùi.', b: 'Có màu lạ, mùi hôi, chứa chất bẩn hoặc vi sinh vật gây bệnh.', c: 'Đã qua xử lý lọc và khử trùng an toàn.', d: 'Không chứa chất độc hại cho sức khỏe.' }, answer: 'b' },
+          { id: 'kh_10', topic: 'kh_chat', num: 10, type: 'mcq', question: 'Việc làm nào góp phần bảo vệ nguồn nước?', options: { a: 'Đổ nước thải chưa xử lí xuống ao.', b: 'Rửa bình phun thuốc ngay trong sông.', c: 'Vứt túi ni-lông xuống mương.', d: 'Thu gom rác và bỏ đúng nơi quy định.' }, answer: 'd' },
+          { id: 'kh_11', topic: 'kh_chat', num: 11, type: 'mcq', question: 'Hành động nào sau đây giúp phòng tránh nguy cơ mắc bệnh tiêu chảy do nguồn nước?', options: { a: 'Uống nước sông chưa qua xử lý.', b: 'Dùng nước giếng đục để rửa rau sống.', c: 'Uống nước đã được đun sôi để nguội.', d: 'Tắm rửa ở rãnh nước thải.' }, answer: 'c' },
+          { id: 'kh_12', topic: 'kh_chat', num: 12, type: 'mcq', question: 'Không khí có những tính chất:', options: { a: 'Trong suốt, không màu, không mùi, không vị.', b: 'Không có hình dạng nhất định.', c: 'Có thể bị nén lại hoặc dãn ra.', d: 'Trong suốt, không màu, không mùi, không vị, không có hình dạng nhất định, có thể bị nén lại hoặc dãn ra.' }, answer: 'd' },
+          { id: 'kh_13', topic: 'kh_chat', num: 13, type: 'mcq', question: 'Thành phần chính của không khí gồm có:', options: { a: 'Ô-xi; các-bô-níc', b: 'Các-bô-níc; ni-tơ', c: 'Ô-xi; ni-tơ', d: 'Ô-xi; hơi nước' }, answer: 'c' },
+          { id: 'kh_14', topic: 'kh_chat', num: 14, type: 'mcq', question: 'Thành phần nào có nhiều nhất trong không khí?', options: { a: 'Khí ô-xi', b: 'Khí ni-tơ', c: 'Khí các-bô-níc', d: 'Khói bụi, vi khuẩn' }, answer: 'b' },
+          { id: 'kh_15', topic: 'kh_chat', num: 15, type: 'mcq', question: 'Khí nào trong không khí có vai trò duy trì sự cháy và sự sống của con người, động vật, thực vật?', options: { a: 'Khí ni-tơ.', b: 'Khí ô-xi.', c: 'Khí các-bô-níc.', d: 'Khí hi-đrô.' }, answer: 'b' },
+          { id: 'kh_16', topic: 'kh_chat', num: 16, type: 'mcq', question: 'Hoạt động nào sau đây góp phần bảo vệ bầu không khí trong lành?', options: { a: 'Đốt rác ngay trên đường phố.', b: 'Trồng và chăm sóc cây xanh.', c: 'Xả nhiều khói bụi ra môi trường.', d: 'Đốt rơm rạ ngoài khu dân cư.' }, answer: 'b' },
+          { id: 'kh_17', topic: 'kh_chat', num: 17, type: 'mcq', question: 'Phương tiện giao thông nào sau đây thân thiện với môi trường, ít gây ô nhiễm không khí nhất?', options: { a: 'Xe máy chạy xăng.', b: 'Xe ô tô tải chạy dầu.', c: 'Xe đạp hoặc xe buýt điện.', d: 'Xe máy xúc.' }, answer: 'c' },
+          { id: 'kh_18', topic: 'kh_chat', num: 18, type: 'mcq', question: 'Gió được sinh ra do hiện tượng nào sau đây?', options: { a: 'Sự chuyển động của không khí từ nơi lạnh đến nơi nóng.', b: 'Sự bay hơi liên tục của nước biển.', c: 'Sự chuyển động tự quay của Trái Đất.', d: 'Mây đen tích tụ nhiều trên bầu trời.' }, answer: 'a' },
+          { id: 'kh_19', topic: 'kh_chat', num: 19, type: 'mcq', question: 'Việc làm nào dưới đây là biện pháp cần thiết để phòng chống thiệt hại do bão gây ra?', options: { a: 'Ra đồng thả diều và tắm mưa.', b: 'Chằng chống nhà cửa, tỉa bớt cành cây to và neo đậu tàu thuyền an toàn.', c: 'Mở hết các cửa sổ và cửa ra vào cho thoáng gió.', d: 'Cho tàu thuyền tiếp tục ra khơi đánh bắt cá.' }, answer: 'b' },
+          { id: 'kh_20', topic: 'kh_chat', num: 20, type: 'true_false', question: 'Đọc các nhận định sau và ghi Đ (Đúng) hoặc S (Sai) vào ô trống:', statements: [{ id: 'a', text: 'a. Nước ở thể lỏng không có hình dạng nhất định mà có hình dạng của vật chứa nó.', answer: 'Đ' }, { id: 'b', text: 'b. Nước có thể hòa tan được tất cả mọi chất trong tự nhiên.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_21', topic: 'kh_chat', num: 21, type: 'true_false', question: 'Đọc các nhận định sau về các thể của nước và ghi Đ (Đúng) hoặc S (Sai):', statements: [{ id: 'a', text: 'a. Nước trong tự nhiên có thể tồn tại ở 3 thể: thể rắn, thể lỏng và thể khí (hơi nước).', answer: 'Đ' }, { id: 'b', text: 'b. Hiện tượng nước ở thể khí chuyển thành thể lỏng được gọi là sự đông đặc.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_22', topic: 'kh_chat', num: 22, type: 'true_false', question: 'Đọc các nhận định sau và ghi Đ (Đúng) hoặc S (Sai):', statements: [{ id: 'a', text: 'a. Nước không sạch có thể gây ra các bệnh như đau mắt, tiêu chảy,...', answer: 'Đ' }, { id: 'b', text: 'b. Nước thải từ các nhà máy chưa qua xử lý xả thẳng ra sông hồ là nước sạch.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_23', topic: 'kh_chat', num: 23, type: 'true_false', question: 'Đọc các nhận định sau về thành phần của không khí rồi ghi Đ (Đúng) hoặc S (Sai):', statements: [{ id: 'a', text: 'a. Trong không khí, khí ni-tơ là thành phần chiếm tỉ lệ nhiều nhất.', answer: 'Đ' }, { id: 'b', text: 'b. Không khí có hình dạng cố định và không thể bị nén lại hay giãn ra.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_24', topic: 'kh_chat', num: 24, type: 'true_false', question: 'Đọc các nhận định sau về vai trò và ô nhiễm không khí rồi ghi Đ (Đúng) hoặc S (Sai):', statements: [{ id: 'a', text: 'a. Sinh vật và con người có thể sống bình thường trong thời gian dài mà không cần hít thở không khí.', answer: 'S' }, { id: 'b', text: 'b. Khói thải từ nhà máy, phương tiện giao thông và đốt rơm rạ là những nguyên nhân gây ô nhiễm không khí.', answer: 'Đ' }], answerText: 'a - S ; b - Đ' },
+          { id: 'kh_25', topic: 'kh_chat', num: 25, type: 'true_false', question: 'Đọc các nhận định sau về cấp gió và bão rồi ghi Đ (Đúng) hoặc S (Sai):', statements: [{ id: 'a', text: 'a. Người ta chia mức độ mạnh của gió thành 18 cấp, từ cấp 0 đến cấp 17.', answer: 'Đ' }, { id: 'b', text: 'b. Gió từ cấp 4 trở lên đã được gọi là bão.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_26', topic: 'kh_chat', num: 26, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc (chảy lan ra; từ cao xuống thấp; đứng yên) điền vào chỗ chấm:', template: 'Khi ở thể lỏng, nước luôn chảy (1) ___ và (2) ___ khắp mọi phía.', wordBank: ['chảy lan ra', 'từ cao xuống thấp', 'đứng yên'], answers: ['từ cao xuống thấp', 'chảy lan ra'] },
+          { id: 'kh_27', topic: 'kh_chat', num: 27, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc (ngưng tụ; bay hơi; đông đặc) điền vào chỗ chấm:', template: 'Nước từ mặt đất, sông, hồ, biển... (1) ___ thành hơi nước bay lên cao; gặp không khí lạnh sẽ (2) ___ thành những giọt nước nhỏ li ti tạo thành mây.', wordBank: ['ngưng tụ', 'bay hơi', 'đông đặc'], answers: ['bay hơi', 'ngưng tụ'] },
+          { id: 'kh_28', topic: 'kh_chat', num: 28, type: 'fill_blank', question: 'Chọn từ thích hợp trong ngoặc (tiết kiệm; ô nhiễm; đun sôi) điền vào chỗ chấm:', template: 'Sử dụng nước (1) ___ giúp nhiều người có nước dùng và tránh cạn kiệt nguồn nước. Trước khi uống nước máy, ta nên (2) ___ để diệt vi khuẩn.', wordBank: ['tiết kiệm', 'ô nhiễm', 'đun sôi'], answers: ['tiết kiệm', 'đun sôi'] },
+          { id: 'kh_29', topic: 'kh_chat', num: 29, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc (nén lại; giãn ra; mọi chỗ rỗng) điền vào chỗ chấm:', template: 'Không khí có ở xung quanh mọi vật và bên trong (1) ___ của vật; không khí có thể bị (2) ___ hoặc giãn ra.', wordBank: ['nén lại', 'giãn ra', 'mọi chỗ rỗng'], answers: ['mọi chỗ rỗng', 'nén lại'] },
+          { id: 'kh_30', topic: 'kh_chat', num: 30, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc (sự cháy; sự sống; độc hại) điền vào chỗ chấm:', template: 'Không khí có vai trò duy trì (1) ___ và duy trì (2) ___ của con người, động vật và thực vật.', wordBank: ['sự cháy', 'sự sống', 'độc hại'], answers: ['sự cháy', 'sự sống'] },
+          { id: 'kh_31', topic: 'kh_chat', num: 31, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc (nóng; lạnh; bão) điền vào chỗ chấm:', template: 'Không khí chuyển động từ nơi (1) ___ đến nơi nóng gây ra gió; gió từ cấp 8 trở lên gọi là (2) ___.', wordBank: ['nóng', 'lạnh', 'bão'], answers: ['lạnh', 'bão'] },
+          { id: 'kh_32', topic: 'kh_chat', num: 32, type: 'matching', question: 'Nối từ ở cột A với cột B cho phù hợp:', leftItems: [{ id: '1', text: '1. Muối ăn, đường' }, { id: '2', text: '2. Cát xây dựng, dầu ăn' }], rightItems: [{ id: 'a', text: 'a. Không bị hòa tan trong nước' }, { id: 'b', text: 'b. Hòa tan tốt trong nước' }], answer: { '1': 'b', '2': 'a' }, answerText: '1 - b; 2 - a' },
+          { id: 'kh_33', topic: 'kh_chat', num: 33, type: 'matching', question: 'Nối tính chất của nước ở cột A với ví dụ minh họa phù hợp ở cột B:', leftItems: [{ id: '1', text: '1. Có thể chảy từ nơi cao xuống nơi thấp' }, { id: '2', text: '2. Có thể thấm qua một số vật' }, { id: '3', text: '3. Có thể hòa tan một số chất' }, { id: '4', text: '4. Không có hình dạng nhất định' }], rightItems: [{ id: 'a', text: 'a. Muối ăn tan trong nước' }, { id: 'b', text: 'b. Khăn bông thấm nước' }, { id: 'c', text: 'c. Nước có hình dạng khác nhau trong cốc và chai' }, { id: 'd', text: 'd. Nước chảy từ mái nhà xuống sân' }], answer: { '1': 'd', '2': 'b', '3': 'a', '4': 'c' }, answerText: '1–d; 2–b; 3–a; 4–c' },
+          { id: 'kh_34', topic: 'kh_chat', num: 34, type: 'matching', question: 'Nối sự chuyển thể của nước ở cột A với tên hiện tượng ở cột B:', leftItems: [{ id: '1', text: '1. Thể rắn chuyển thành thể lỏng' }, { id: '2', text: '2. Thể lỏng chuyển thành thể rắn' }, { id: '3', text: '3. Thể lỏng chuyển thành thể khí' }, { id: '4', text: '4. Thể khí chuyển thành thể lỏng' }], rightItems: [{ id: 'a', text: 'a. Ngưng tụ' }, { id: 'b', text: 'b. Nóng chảy' }, { id: 'c', text: 'c. Đông đặc' }, { id: 'd', text: 'd. Bay hơi' }], answer: { '1': 'b', '2': 'c', '3': 'd', '4': 'a' }, answerText: '1–b; 2–c; 3–d; 4–a' },
+          { id: 'kh_35', topic: 'kh_chat', num: 35, type: 'matching', question: 'Nối cách làm sạch nước ở cột A với công dụng tương ứng ở cột B:', leftItems: [{ id: '1', text: '1. Lọc nước bằng bông, cát, sỏi' }, { id: '2', text: '2. Đun sôi nước' }], rightItems: [{ id: 'a', text: 'a. Diệt vi khuẩn bằng nhiệt độ cao' }, { id: 'b', text: 'b. Loại bỏ các chất không tan trong nước' }], answer: { '1': 'b', '2': 'a' }, answerText: '1 - b; 2 - a' },
+          { id: 'kh_36', topic: 'kh_chat', num: 36, type: 'matching', question: 'Nối mỗi thí nghiệm ở cột A với hiện tượng quan sát tương ứng ở cột B:', leftItems: [{ id: '1', text: '1. Chọc thủng túi nilon phồng rồi bóp nhẹ trong chậu nước' }, { id: '2', text: '2. Nhúng chìm miếng bọt biển khô vào nước rồi bóp nhẹ' }], rightItems: [{ id: 'a', text: 'a. Các bọt khí li ti sủi lên từ các lỗ nhỏ của miếng bọt biển' }, { id: 'b', text: 'b. Có các bong bóng khí nổi lên và vỡ ra trên mặt nước' }], answer: { '1': 'b', '2': 'a' }, answerText: '1 - b; 2 - a' },
+
+          // CHỦ ĐỀ 2: NĂNG LƯỢNG - PHẦN 1 (30 CÂU)
+          { id: 'kh_37', topic: 'kh_nl1', num: 1, type: 'mcq', question: 'Vật nào dưới đây là vật phát sáng?', options: { a: 'Mặt Trăng.', b: 'Quyển sách.', c: 'Mặt Trời.', d: 'Cái bàn.' }, answer: 'c' },
+          { id: 'kh_38', topic: 'kh_nl1', num: 2, type: 'mcq', question: 'Vật nào dưới đây là vật được chiếu sáng?', options: { a: 'Ngọn nến đang cháy.', b: 'Bóng đèn đang sáng.', c: 'Mặt Trời.', d: 'Quyển sách được ánh đèn chiếu vào.' }, answer: 'd' },
+          { id: 'kh_39', topic: 'kh_nl1', num: 3, type: 'mcq', question: 'Ánh sáng trong không khí truyền theo đường nào?', options: { a: 'Đường cong.', b: 'Đường thẳng.', c: 'Đường tròn.', d: 'Nhiều đường khác nhau.' }, answer: 'b' },
+          { id: 'kh_40', topic: 'kh_nl1', num: 4, type: 'mcq', question: 'Ánh sáng truyền được qua những chất nào?', options: { a: 'Những chất mềm dẻo, đàn hồi: nhựa, cao su,…', b: 'Những chất trong suốt: thuỷ tinh, nước trong, không khí sạch,…', c: 'Những chất dẫn nhiệt: nước, các kim loại,…', d: 'Những chất dẫn điện: đồng, nhôm, sắt, thép,…' }, answer: 'b' },
+          { id: 'kh_41', topic: 'kh_nl1', num: 5, type: 'mcq', question: 'Khi ánh sáng chiếu vào một vật cản sáng, phía sau vật thường xuất hiện:', options: { a: 'ánh sáng mạnh hơn.', b: 'bóng của vật.', c: 'nhiều màu sắc hơn.', d: 'hơi nước.' }, answer: 'b' },
+          { id: 'kh_42', topic: 'kh_nl1', num: 6, type: 'mcq', question: 'Điền vào chỗ trống để hoàn thành nhận định sau: “Vật được chiếu sáng khi nhận được ánh sáng …”', options: { a: 'chiếu đến', b: 'hấp thụ', c: 'truyền qua', d: 'phản chiếu' }, answer: 'a' },
+          { id: 'kh_43', topic: 'kh_nl1', num: 7, type: 'mcq', question: 'Ánh sáng có ảnh hưởng đến những đối tượng nào?', options: { a: 'Con người, động vật', b: 'Động vật, thực vật', c: 'Con người, động vật, thực vật', d: 'Không ảnh hưởng đến đối tượng nào cả' }, answer: 'c' },
+          { id: 'kh_44', topic: 'kh_nl1', num: 8, type: 'mcq', question: 'Nếu không có Mặt Trời thì hiện tượng nào sau đây sẽ xảy ra đối với Trái Đất?', options: { a: 'Trái Đất tối tăm và không còn được sưởi ấm.', b: 'Cây cối vẫn luôn xanh tươi và phát triển tốt.', c: 'Ban ngày sẽ dài hơn ban đêm.', d: 'Động vật sinh trưởng nhanh hơn.' }, answer: 'a' },
+          { id: 'kh_45', topic: 'kh_nl1', num: 9, type: 'mcq', question: 'Thường xuyên nhìn sát vào màn hình điện thoại trong bóng tối dễ dẫn đến tác hại nào cho mắt?', options: { a: 'Mỏi mắt, khô mắt và tăng nguy cơ cận thị.', b: 'Giúp mắt nhìn rõ hơn trong bóng đêm.', c: 'Tăng khả năng phân biệt màu sắc.', d: 'Không ảnh hưởng đến thị lực.' }, answer: 'a' },
+          { id: 'kh_46', topic: 'kh_nl1', num: 10, type: 'mcq', question: 'Âm thanh được phát ra khi nào?', options: { a: 'Khi vật đứng yên.', b: 'Khi vật rung động.', c: 'Khi vật bị làm nóng.', d: 'Khi vật di chuyển.' }, answer: 'b' },
+          { id: 'kh_47', topic: 'kh_nl1', num: 11, type: 'mcq', question: 'Âm thanh có thể truyền qua môi trường nào?', options: { a: 'Chất rắn, chất lỏng và chất khí.', b: 'Chỉ qua nước.', c: 'Chỉ qua gỗ.', d: 'Chỉ qua không khí.' }, answer: 'a' },
+          { id: 'kh_48', topic: 'kh_nl1', num: 12, type: 'mcq', question: 'Âm thanh nào dưới đây thường được dùng để báo hiệu nguy hiểm trên đường?', options: { a: 'Tiếng nhạc ru ngủ.', b: 'Tiếng lá rơi nhẹ.', c: 'Tiếng còi báo động.', d: 'Tiếng bút viết trên giấy.' }, answer: 'c' },
+          { id: 'kh_49', topic: 'kh_nl1', num: 13, type: 'mcq', question: 'Ở đàn ghi-ta, bộ phận nào rung động để phát ra âm thanh?', options: { a: 'Chân giá để sách.', b: 'Quai túi đựng đàn.', c: 'Thân ghế ngồi.', d: 'Dây đàn.' }, answer: 'd' },
+          { id: 'kh_50', topic: 'kh_nl1', num: 14, type: 'mcq', question: 'Biện pháp nào giúp giảm ảnh hưởng của tiếng ồn trong lớp học?', options: { a: 'Mở nhạc lớn khi giáo viên giảng bài.', b: 'Nói vừa đủ nghe, giữ trật tự trong giờ học.', c: 'Cùng lúc nói thật lớn.', d: 'Gõ mạnh lên bàn liên tục.' }, answer: 'b' },
+          { id: 'kh_51', topic: 'kh_nl1', num: 15, type: 'mcq', question: 'Dụng cụ nào sau đây được dùng để đo nhiệt độ?', options: { a: 'Cân y tế', b: 'Thước dây', c: 'Nhiệt kế', d: 'Đồng hồ bấm giờ' }, answer: 'c' },
+          { id: 'kh_52', topic: 'kh_nl1', num: 16, type: 'mcq', question: 'Khi thả thìa kim loại mát vào cốc nước ấm, nhiệt truyền theo hướng nào?', options: { a: 'Từ không khí lạnh sang nước ấm là chủ yếu.', b: 'Từ nước ấm sang thìa mát.', c: 'Từ thìa mát sang nước ấm ngay lập tức.', d: 'Không có sự truyền nhiệt nào xảy ra.' }, answer: 'b' },
+          { id: 'kh_53', topic: 'kh_nl1', num: 17, type: 'mcq', question: 'Nhóm vật liệu nào sau đây đều là các vật dẫn nhiệt tốt?', options: { a: 'Bạc, đồng, nhôm, sắt.', b: 'Gỗ, nhựa, xốp, len.', c: 'Thủy tinh, không khí, vải bông.', d: 'Nhựa, sắt, gỗ, len.' }, answer: 'a' },
+          { id: 'kh_54', topic: 'kh_nl1', num: 18, type: 'mcq', question: 'Vào những ngày mùa đông giá rét, chúng ta thường mặc áo len, áo phao và đội mũ len để làm gì?', options: { a: 'Giúp cơ thể tự sinh thêm nhiệt lượng.', b: 'Giữ nhiệt cho cơ thể vì len và bông xốp dẫn nhiệt kém, hạn chế nhiệt từ cơ thể truyền ra ngoài.', c: 'Làm cho gió lạnh thổi qua người nhanh hơn.', d: 'Làm đẹp mà không có tác dụng giữ ấm.' }, answer: 'b' },
+          { id: 'kh_55', topic: 'kh_nl1', num: 19, type: 'true_false', question: 'Đọc các nhận định sau và ghi Đ (Đúng) hoặc S (Sai):', statements: [{ id: 'a', text: 'a. Ánh sáng giúp con người nhìn rõ mọi vật và nhận biết thế giới màu sắc xung quanh.', answer: 'Đ' }, { id: 'b', text: 'b. Nếu không có ánh sáng Mặt Trời, cây cối vẫn phát triển và ra hoa kết quả bình thường.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_56', topic: 'kh_nl1', num: 20, type: 'true_false', question: 'Xác định Đúng (Đ) hoặc Sai (S) cho các nhận định về âm thanh sau:', statements: [{ id: '1', text: '1. Âm thanh có thể truyền qua chất khí, chất lỏng và chất rắn.', answer: 'Đ' }, { id: '2', text: '2. Khi ở xa nguồn âm, ta nghe thấy âm thanh to hơn khi ở gần.', answer: 'S' }], answerText: '1 - Đ ; 2 - S' },
+          { id: 'kh_57', topic: 'kh_nl1', num: 21, type: 'true_false', question: 'Đọc các nhận định sau về tính dẫn nhiệt của các chất rồi ghi Đ (Đúng) hoặc S (Sai):', statements: [{ id: 'a', text: 'a. Các kim loại như nhôm, sắt, đồng dẫn nhiệt tốt hơn gỗ và nhựa.', answer: 'Đ' }, { id: 'b', text: 'b. Không khí và lớp xốp là những chất dẫn nhiệt rất tốt.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_58', topic: 'kh_nl1', num: 22, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc (quang hợp; bóng tối; sưởi ấm) điền vào chỗ chấm:', template: 'Ánh sáng Mặt Trời vừa chiếu sáng vừa (1) ___ cho Trái Đất, giúp cây xanh (2) ___ để tạo chất dinh dưỡng.', wordBank: ['quang hợp', 'bóng tối', 'sưởi ấm'], answers: ['sưởi ấm', 'quang hợp'] },
+          { id: 'kh_59', topic: 'kh_nl1', num: 23, type: 'fill_blank', question: 'Chọn từ thích hợp (rung động, to hơn, nhỏ hơn) điền vào chỗ trống:', template: 'Âm thanh phát ra khi vật (1) ___. Khi lại gần nguồn âm, ta sẽ nghe thấy âm thanh (2) ___.', wordBank: ['rung động', 'to hơn', 'nhỏ hơn'], answers: ['rung động', 'to hơn'] },
+          { id: 'kh_60', topic: 'kh_nl1', num: 24, type: 'fill_blank', question: 'Chọn từ thích hợp (xen-xi-út, lạnh hơn, nóng hơn) điền vào chỗ trống:', template: 'Đơn vị đo nhiệt độ thường dùng theo thang nhiệt độ là (1) ___ (kí hiệu là °C). Khi hai vật tiếp xúc nhau, nhiệt sẽ truyền từ vật (2) ___ sang vật lạnh hơn.', wordBank: ['xen-xi-út', 'lạnh hơn', 'nóng hơn'], answers: ['xen-xi-út', 'nóng hơn'] },
+          { id: 'kh_61', topic: 'kh_nl1', num: 25, type: 'fill_blank', question: 'Chọn từ ngữ thích hợp trong ngoặc (dẫn nhiệt tốt; dẫn nhiệt kém; kim loại) điền vào chỗ chấm:', template: 'Các (1) ___ như đồng, nhôm, sắt (2) ___; còn gỗ, nhựa, len, xốp, không khí dẫn nhiệt kém.', wordBank: ['dẫn nhiệt tốt', 'dẫn nhiệt kém', 'kim loại'], answers: ['kim loại', 'dẫn nhiệt tốt'] },
+          { id: 'kh_62', topic: 'kh_nl1', num: 26, type: 'matching', question: 'Nối mỗi vật ở cột A với nội dung phù hợp ở cột B:', leftItems: [{ id: '1', text: '1. Quyển sách' }, { id: '2', text: '2. Mặt trời' }], rightItems: [{ id: 'a', text: 'a. Vật phát sáng' }, { id: 'b', text: 'b. Vật được chiếu sáng' }], answer: { '1': 'b', '2': 'a' }, answerText: '1 – b; 2 – a' },
+          { id: 'kh_63', topic: 'kh_nl1', num: 27, type: 'matching', question: 'Nối mỗi vật ở cột A với nội dung phù hợp ở cột B:', leftItems: [{ id: '1', text: '1. Mặt trăng' }, { id: '2', text: '2. Bóng đèn đang sáng' }], rightItems: [{ id: 'a', text: 'a. Vật phát sáng' }, { id: 'b', text: 'b. Vật được chiếu sáng' }], answer: { '1': 'b', '2': 'a' }, answerText: '1 – b; 2 – a' },
+          { id: 'kh_64', topic: 'kh_nl1', num: 28, type: 'matching', question: 'Nối mỗi loài động vật ở cột A với tập tính kiếm ăn phù hợp ở cột B:', leftItems: [{ id: '1', text: '1. Con trâu, con bò' }, { id: '2', text: '2. Cú mèo, con dơi' }], rightItems: [{ id: 'a', text: 'a. Kiếm ăn vào ban đêm' }, { id: 'b', text: 'b. Kiếm ăn vào ban ngày' }], answer: { '1': 'b', '2': 'a' }, answerText: '1 - b; 2 - a' },
+          { id: 'kh_65', topic: 'kh_nl1', num: 29, type: 'matching', question: 'Nối hoạt động ở cột A với nguồn phát âm tương ứng ở cột B:', leftItems: [{ id: '1', text: '1. Đánh trống' }, { id: '2', text: '2. Hát một câu hát' }], rightItems: [{ id: 'a', text: 'a. Dây thanh quản trong cổ rung động' }, { id: 'b', text: 'b. Mặt trống rung động' }], answer: { '1': 'b', '2': 'a' }, answerText: '1 - b; 2 - a' },
+          { id: 'kh_66', topic: 'kh_nl1', num: 30, type: 'matching', question: 'Quan sát, nối loại nhiệt kế ở cột A với mục đích sử dụng tương ứng ở cột B:', leftItems: [{ id: '1', text: '1. Nhiệt kế treo tường' }, { id: '2', text: '2. Nhiệt kế hồng ngoại / điện tử' }], rightItems: [{ id: 'a', text: 'a. Dùng để đo nhiệt độ cơ thể người' }, { id: 'b', text: 'b. Dùng để đo nhiệt độ không khí' }], answer: { '1': 'b', '2': 'a' }, answerText: '1 - b, 2 - a' },
+
+          // CHỦ ĐỀ 2: NĂNG LƯỢNG - PHẦN 3 (11 CÂU)
+          { id: 'kh_67', topic: 'kh_nl3', num: 1, type: 'true_false', question: 'Đọc các nhận định về ánh sáng sau và ghi Đ hoặc S:', statements: [{ id: 'a', text: 'a. Khi mất điện vào ban đêm, bạn Nam dùng đèn pin để chiếu sáng và quan sát đồ vật.', answer: 'Đ' }, { id: 'b', text: 'b. Bạn Lan cho rằng quyển sách đặt dưới ánh nắng Mặt Trời cũng tự phát ra ánh sáng.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_68', topic: 'kh_nl3', num: 2, type: 'true_false', question: 'Đọc các nhận định về ánh sáng sau và ghi Đ hoặc S:', statements: [{ id: 'a', text: 'a. Khi cần che ánh sáng chiếu vào phòng, mẹ dùng tấm bìa cứng chắn trước cửa sổ.', answer: 'Đ' }, { id: 'b', text: 'b. Khi chiếu đèn pin vào một vật trong không khí, ánh sáng truyền theo đường cong để đến vật.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_69', topic: 'kh_nl3', num: 3, type: 'true_false', question: 'Đọc các nhận định về bóng của vật và ghi Đ hoặc S:', statements: [{ id: 'a', text: 'a. Khi muốn bóng của cây trên sân dịch chuyển, người ta có thể thay đổi vị trí chiếu sáng.', answer: 'Đ' }, { id: 'b', text: 'b. Khi đưa một vật chắn sáng lại gần màn hứng bóng, kích thước bóng luôn nhỏ đi.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_70', topic: 'kh_nl3', num: 4, type: 'true_false', question: 'Đọc các nhận định về âm thanh và ghi Đ hoặc S:', statements: [{ id: 'a', text: 'a. Khi gảy dây đàn, dây đàn rung động và phát ra âm thanh.', answer: 'Đ' }, { id: 'b', text: 'b. Khi muốn nghe tiếng chuông rõ hơn, Nam đứng xa chiếc chuông thay vì đến gần.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_71', topic: 'kh_nl3', num: 5, type: 'true_false', question: 'Đọc các nhận định về âm thanh và ghi Đ hoặc S:', statements: [{ id: 'a', text: 'a. Khi lặn dưới nước, thợ lặn vẫn có thể nghe được âm thanh truyền qua nước.', answer: 'Đ' }, { id: 'b', text: 'b. Khi áp tai xuống mặt bàn, Lan không thể nghe tiếng gõ truyền qua mặt bàn vì âm thanh không truyền được qua chất rắn.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_72', topic: 'kh_nl3', num: 6, type: 'true_false', question: 'Đọc các tình huống sau và ghi Đ hoặc S vào ô trống:', statements: [{ id: 'a', text: 'a. Khi vào thư viện, bạn Nam nói chuyện thật to để mọi người nghe rõ. Đây là cách ứng xử phù hợp.', answer: 'S' }, { id: 'b', text: 'b. Khi nghe tiếng còi xe cứu thương, người đi đường cần chú ý và nhường đường để xe đi qua.', answer: 'Đ' }], answerText: 'a - S ; b - Đ' },
+          { id: 'kh_73', topic: 'kh_nl3', num: 7, type: 'true_false', question: 'Đọc các tình huống sau và ghi Đ hoặc S vào ô trống:', statements: [{ id: 'a', text: 'a. Khi nhà hàng xóm mở nhạc với âm lượng lớn kéo dài, em nên khuyên mọi người giảm âm lượng để tránh ảnh hưởng đến sức khỏe.', answer: 'Đ' }, { id: 'b', text: 'b. Khi học bài, em nên mở ti vi thật to để vừa học vừa nghe tin tức mà không ảnh hưởng đến sự tập trung.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_74', topic: 'kh_nl3', num: 8, type: 'true_false', question: 'Đọc các tình huống sau và ghi Đ hoặc S vào ô trống:', statements: [{ id: 'a', text: 'a. Bạn An đặt thìa kim loại vào cốc nước nóng, một lúc sau thìa nóng lên. Điều đó cho thấy nhiệt truyền từ nước nóng sang thìa.', answer: 'Đ' }, { id: 'b', text: 'b. Khi muốn biết nước trong cốc nóng hay lạnh, bạn Bình dùng thước kẻ để đo nhiệt độ.', answer: 'S' }], answerText: 'a - Đ ; b - S' },
+          { id: 'kh_75', topic: 'kh_nl3', num: 9, type: 'true_false', question: 'Đọc các tình huống sau và ghi Đ hoặc S vào ô trống:', statements: [{ id: 'a', text: 'a. Khi làm cán nồi, người ta thường sử dụng nhựa hoặc gỗ để hạn chế truyền nhiệt, giúp cầm nắm an toàn hơn.', answer: 'Đ' }, { id: 'b', text: 'b. Khi cần giữ nước nóng lâu, người ta có thể sử dụng bình có lớp cách nhiệt để hạn chế sự truyền nhiệt ra bên ngoài.', answer: 'Đ' }], answerText: 'a - Đ ; b - Đ' },
+          { id: 'kh_76', topic: 'kh_nl3', num: 10, type: 'matching', question: 'Nối mỗi tình huống ở cột A với cách lựa chọn hoặc sử dụng vật liệu phù hợp ở cột B:', leftItems: [{ id: '1', text: '1. Làm cán nồi để người sử dụng cầm nắm an toàn.' }, { id: '2', text: '2. Khuấy nồi canh đang sôi và muốn hạn chế nóng tay.' }, { id: '3', text: '3. Muốn giữ nước nóng lâu trong bình.' }, { id: '4', text: '4. Làm đáy nồi để truyền nhiệt nhanh khi nấu ăn.' }], rightItems: [{ id: 'a', text: 'a. Sử dụng bình có lớp cách nhiệt để hạn chế truyền nhiệt ra ngoài.' }, { id: 'b', text: 'b. Chọn nhôm vì nhôm dẫn nhiệt tốt.' }, { id: 'c', text: 'c. Sử dụng cán bằng gỗ hoặc nhựa vì chúng dẫn nhiệt kém.' }, { id: 'd', text: 'd. Sử dụng thìa có cán bằng gỗ hoặc nhựa để hạn chế truyền nhiệt đến tay.' }], answer: { '1': 'c', '2': 'd', '3': 'a', '4': 'b' }, answerText: '1 – c; 2 – d; 3 – a; 4 – b' },
+          { id: 'kh_77', topic: 'kh_nl3', num: 11, type: 'matching', question: 'Đọc các tình huống ở cột A và nối với cách sử dụng ánh sáng phù hợp ở cột B:', leftItems: [{ id: '1', text: '1. Cây rau trong vườn phát triển chậm do thiếu ánh sáng.' }, { id: '2', text: '2. Gia đình nuôi gà trong chuồng thiếu ánh sáng.' }, { id: '3', text: '3. Người dân muốn tận dụng ánh nắng để tạo ra điện phục vụ sinh hoạt.' }, { id: '4', text: '4. Đường đi vào ban đêm thiếu ánh sáng.' }], rightItems: [{ id: 'a', text: 'a. Bố trí đèn chiếu sáng phù hợp để hỗ trợ chăm sóc vật nuôi.' }, { id: 'b', text: 'b. Lắp đèn chiếu sáng để quan sát và đi lại an toàn.' }, { id: 'c', text: 'c. Đưa cây đến nơi có đủ ánh sáng để cây phát triển tốt.' }, { id: 'd', text: 'd. Lắp đặt tấm pin năng lượng mặt trời để tạo ra điện.' }], answer: { '1': 'c', '2': 'a', '3': 'd', '4': 'b' }, answerText: '1–c; 2–a; 3–d; 4–b' },
+
+          // CHỦ ĐỀ 3: THỰC VẬT VÀ ĐỘNG VẬT (8 CÂU)
+          { id: 'kh_78', topic: 'kh_tvdv', num: 1, type: 'mcq', question: 'Vì sao vào ban đêm, chúng ta không nên để nhiều chậu hoa, cây xanh trong phòng ngủ đóng kín cửa (mục 3 SGK trang 57)?', options: { a: 'Vì ban đêm cây chỉ hô hấp, lấy khí ô-xi và thải ra nhiều khí các-bô-níc làm con người bị ngạt thở.', b: 'Vì ban đêm cây tự tỏa ra nhiệt độ rất lạnh.', c: 'Vì cây xanh thu hút nhiều sâu bọ bay vào phòng.', d: 'Vì ban đêm rễ cây hút hết độ ẩm trong phòng ngủ.' }, answer: 'a' },
+          { id: 'kh_79', topic: 'kh_tvdv', num: 2, type: 'mcq', question: 'Vì sao vào những trưa nắng hè gay gắt, khi đứng dưới bóng mát của tán cây to ta lại cảm thấy mát mẻ và dễ chịu hơn hẳn đứng dưới mái tôn?', options: { a: 'Vì tán lá cây che bóng râm và lá cây liên tục thoát hơi nước làm hạ nhiệt độ không khí xung quanh.', b: 'Vì thân cây hút hết khí nóng vào bên trong lõi gỗ.', c: 'Vì cây xanh tự thổi ra gió lạnh mùa đông.', d: 'Vì rễ cây làm lạnh mặt đất dưới gốc.' }, answer: 'a' },
+          { id: 'kh_80', topic: 'kh_tvdv', num: 3, type: 'mcq', question: 'Điểm khác biệt lớn nhất về "thức ăn" giữa động vật và thực vật là gì?', options: { a: 'Thực vật tự tổng hợp được chất dinh dưỡng từ nước, khí các-bô-níc và ánh sáng; còn động vật phải ăn sinh vật khác.', b: 'Động vật tự tạo được thức ăn trong cơ thể, còn thực vật thì không.', c: 'Thực vật chỉ uống nước, còn động vật chỉ ăn cỏ.', d: 'Thực vật không cần năng lượng, còn động vật cần năng lượng.' }, answer: 'a' },
+          { id: 'kh_81', topic: 'kh_tvdv', num: 4, type: 'true_false', question: 'Đọc các nhận định về điều kiện nuôi dưỡng động vật sau và ghi Đ hoặc S:', statements: [{ id: 'a', text: 'a. Đàn cừu được nuôi dưỡng đầy đủ thức ăn, nước uống sẽ phát triển béo tốt, lông dày mượt hơn đàn cừu bị bỏ đói khát.', answer: 'Đ' }, { id: 'b', text: 'b. Nhốt một chú mèo vào chiếc hộp nhựa đậy kín nắp hoàn toàn không có lỗ thông khí, mèo vẫn sống khỏe mạnh suốt chuyến đi du lịch xa.', answer: 'S' }, { id: 'c', text: 'c. Khi nuôi cá trong bể, cần thay nước và giữ nước sạch để cá có môi trường sống phù hợp, khỏe mạnh.', answer: 'Đ' }, { id: 'd', text: 'd. Vào những ngày nắng nóng, cho vật nuôi ở ngoài trời không có bóng râm sẽ giúp vật nuôi thích nghi tốt hơn với nhiệt độ cao.', answer: 'S' }], answerText: 'a - Đ ; b - S ; c - Đ ; d - S' },
+          { id: 'kh_82', topic: 'kh_tvdv', num: 5, type: 'matching', question: 'Dựa vào hiểu biết về quá trình sống của thực vật, hãy nối mỗi quá trình sinh học ở cột A với đặc điểm tương ứng ở cột B:', leftItems: [{ id: '1', text: '1. Quang hợp' }, { id: '2', text: '2. Hô hấp' }, { id: '3', text: '3. Thời gian diễn ra quang hợp' }, { id: '4', text: '4. Thời gian diễn ra hô hấp' }], rightItems: [{ id: 'a', text: 'a. Hút khí ô-xi, thải ra khí các-bô-níc' }, { id: 'b', text: 'b. Hút khí các-bô-níc, thải ra khí ô-xi' }, { id: 'c', text: 'c. Diễn ra suốt ngày và đêm' }, { id: 'd', text: 'd. Chủ yếu diễn ra khi có ánh sáng' }], answer: { '1': 'b', '2': 'a', '3': 'd', '4': 'c' }, answerText: '1 - b; 2 – a; 3 - d; 4 – c' },
+          { id: 'kh_83', topic: 'kh_tvdv', num: 6, type: 'matching', question: 'Nối tập tính thích nghi của động vật ở cột A với mục đích tránh biến đổi nhiệt độ ở cột B sao cho phù hợp:', leftItems: [{ id: '1', text: '1. Thỏ đào hang và chui sâu vào lòng đất.' }, { id: '2', text: '2. Gấu Bắc Cực ngủ đông trong các hang đá kín suốt mùa đông.' }, { id: '3', text: '3. Voi dùng vòi phun nước lên cơ thể vào những ngày nắng nóng.' }, { id: '4', text: '4. Một số loài động vật tụ tập thành đàn để sưởi ấm khi trời lạnh.' }], rightItems: [{ id: 'a', text: 'a. Giữ ấm cơ thể, hạn chế mất nhiệt khi nhiệt độ môi trường xuống thấp.' }, { id: 'b', text: 'b. Tránh cái rét buốt giá lạnh, giảm tiêu hao năng lượng.' }, { id: 'c', text: 'c. Tránh nắng nóng gay gắt, giúp cơ thể mát mẻ.' }, { id: 'd', text: 'd. Giảm nhiệt độ cơ thể khi thời tiết nóng.' }], answer: { '1': 'c', '2': 'b', '3': 'd', '4': 'a' }, answerText: '1 – c; 2 – b; 3 – d; 4 – a' },
+          { id: 'kh_84', topic: 'kh_tvdv', num: 7, type: 'fill_blank', visual: 'sci_photo', question: 'Điền các từ thích hợp vào chỗ chấm (1), (2), (3), (4) để hoàn thành sơ đồ quang hợp ở thực vật:', template: 'Đầu vào: (1) ___, khí các-bô-níc và (3) ___. Đầu ra tạo thành: (2) ___ và (4) ___.', wordBank: ['Ánh sáng mặt trời', 'Khí ô-xi', 'Nước', 'Chất dinh dưỡng'], answers: ['Ánh sáng mặt trời', 'Khí ô-xi', 'Nước', 'Chất dinh dưỡng'] },
+          { id: 'kh_85', topic: 'kh_tvdv', num: 8, type: 'fill_blank', visual: 'sci_animal', question: 'Thêm từ thích hợp vào các chỗ chấm (1), (2), (3), (4) để hoàn thành Sơ đồ sự trao đổi khí, nước, thức ăn giữa động vật với môi trường:', template: 'Động vật lấy vào: (1) ___, (2) ___ và thức ăn. Động vật thải ra: khí các-bô-níc, (3) ___ và (4) ___.', wordBank: ['Khí ô-xi', 'Nước', 'Nước tiểu', 'Chất thải'], answers: ['Khí ô-xi', 'Nước', 'Nước tiểu', 'Chất thải'] }
+        ]
+      },
+      {
+        id: 'tinhoc',
+        name: 'Tin học',
+        shortName: 'Tin học',
+        icon: '💻',
+        topics: [
+          { id: 'th_tn', label: 'Phần A: Trắc nghiệm & Tương tác (40 câu)' },
+          { id: 'th_tl', label: 'Phần B & C: Tự luận & Thực hành (5 bài)' }
+        ],
+        questions: [
+          // PHẦN A: 40 CÂU
+          { id: 'th_1', topic: 'th_tn', num: 1, type: 'mcq', visual: 'it_hw_sw', question: 'Quan sát hình minh họa các thành phần máy tính, thiết bị nào dưới đây là phần cứng?', options: { A: 'Phần mềm trình chiếu PowerPoint', B: 'Màn hình, bàn phím', C: 'Trò chơi trên máy tính', D: 'Tệp văn bản' }, answer: 'B' },
+          { id: 'th_2', topic: 'th_tn', num: 2, type: 'mcq', visual: 'it_hw_sw', question: 'Em hãy quan sát những hình ảnh (Bàn phím, Chuột, Màn hình, Thân máy, Trò chơi, Phần mềm trình chiếu) và chọn đâu là phần mềm máy tính?', options: { A: 'Bàn phím, chuột', B: 'Bàn phím, thân máy', C: 'Màn hình, bàn phím', D: 'Trò chơi, phần mềm trình chiếu' }, answer: 'D' },
+          { id: 'th_3', topic: 'th_tn', num: 3, type: 'true_false', question: 'Chọn phân loại đúng (Phần cứng hoặc Phần mềm) cho từng đặc điểm sau:', btnLabels: ['Phần cứng', 'Phần mềm'], statements: [{ id: 'a', text: 'a) Là vật thể', answer: 'Phần cứng' }, { id: 'b', text: 'b) Không là vật thể', answer: 'Phần mềm' }, { id: 'c', text: 'c) Có thể chạm tay vào', answer: 'Phần cứng' }, { id: 'd', text: 'd) Không thể chạm tay vào', answer: 'Phần mềm' }, { id: 'e', text: 'e) Không quan sát được hình dạng', answer: 'Phần mềm' }, { id: 'g', text: 'g) Quan sát được hình dạng', answer: 'Phần cứng' }], answerText: 'Phần cứng: a, c, g | Phần mềm: b, d, e' },
+          { id: 'th_4', topic: 'th_tn', num: 4, type: 'mcq', question: 'Biểu tượng nào sau đây là phần mềm máy tính?', options: { A: 'Chuột máy tính', B: 'Bàn phím máy tính', C: 'Biểu tượng chữ P (PowerPoint)', D: 'Thân máy tính' }, answer: 'C' },
+          { id: 'th_5', topic: 'th_tn', num: 5, type: 'mcq', question: 'Phát biểu nào sau đây là đúng?', options: { A: 'Phần cứng có thể làm việc độc lập, không cần đến phần mềm.', B: 'Phần mềm có thể tự làm mọi việc, không cần đến phần cứng.', C: 'Cả phần cứng và phần mềm đều cần thiết để máy tính hoạt động.' }, answer: 'C' },
+          { id: 'th_6', topic: 'th_tn', num: 6, type: 'mcq', question: 'Em đặt các ngón tay như thế nào sau khi gõ xong một phím trên hàng phím số?', options: { A: 'Di chuyển ngón tay về vị trí xuất phát ở hàng phím cơ sở', B: 'Giữ nguyên ngón tay trên hàng phím số.', C: 'Di chuyển ngón tay về hàng phím trên.', D: 'Di chuyển ngón tay đến vị trí bất kì mà em muốn' }, answer: 'A' },
+          { id: 'th_7', topic: 'th_tn', num: 7, type: 'mcq', question: 'Luyện tập thường xuyên và gõ bàn phím đúng cách sẽ giúp em:', options: { A: 'Gõ nhanh, chính xác và không cần nhìn bàn phím.', B: 'Giữ bàn phím sạch sẽ và không cần nhìn bàn phím.', C: 'Gõ nhanh, chính xác và giữ bàn phím sạch sẽ.' }, answer: 'A' },
+          { id: 'th_8', topic: 'th_tn', num: 8, type: 'mcq', visual: 'it_keyboard', question: 'Hình nào sau đây thể hiện đúng cách đặt tay trên bàn phím ở vị trí xuất phát?', options: { A: 'Hình a) Đặt tay trên hàng phím cơ sở (A S D F - J K L ;)', B: 'Hình b) Đặt tay trên hàng phím trên (Q W E R - U I O P)' }, answer: 'A' },
+          { id: 'th_9', topic: 'th_tn', num: 9, type: 'mcq', question: 'Gõ bàn phím đúng cách sẽ .........?', options: { A: 'Gõ chậm, gõ sai phím', B: 'Hỏng phím, kẹt phím', C: 'Đau mỏi ngón tay, cổ tay', D: 'Gõ nhanh hơn, chính xác hơn.' }, answer: 'D' },
+          { id: 'th_10', topic: 'th_tn', num: 10, type: 'mcq', question: 'Sử dụng phím Shift để gõ chữ hoa theo cách nào sau đây?', options: { A: 'Gõ phím Shift sau khi gõ phím chữ.', B: 'Gõ phím Shift trước khi gõ phím chữ.', C: 'Nhấn giữ phím Shift, đồng thời gõ phím chữ.' }, answer: 'C' },
+          { id: 'th_11', topic: 'th_tn', num: 11, type: 'mcq', question: 'Trên trang web có các loại thông tin nào?', options: { A: 'Chỉ có thông tin là văn bản và hình ảnh.', B: 'Chỉ có thông tin là hình ảnh và âm thanh.', C: 'Chỉ có thông tin là video.', D: 'Có các thông tin là văn bản, hình ảnh, âm thanh, video và siêu liên kết' }, answer: 'D' },
+          { id: 'th_12', topic: 'th_tn', num: 12, type: 'matching', visual: 'it_webpage', question: 'Em hãy nối các dạng thông tin ở cột A phù hợp với số thứ tự ghi trên hình 7 ở cột B:', leftItems: [{ id: '1', text: '1. Thông tin thuộc dạng video' }, { id: '2', text: '2. Thông tin thuộc dạng hình ảnh' }, { id: '3', text: '3. Thông tin thuộc dạng chữ' }], rightItems: [{ id: '01', text: '01 (Khung phát video Tết Trung thu)' }, { id: '02', text: '02 (Bộ ảnh Tết Trung thu)' }, { id: '03', text: '03 (Đoạn văn bản Giới thiệu)' }], answer: { '1': '01', '2': '02', '3': '03' }, answerText: '1 - 01; 2 - 02; 3 - 03' },
+          { id: 'th_13', topic: 'th_tn', num: 13, type: 'mcq', question: 'Nếu cố tình truy cập vào trang web không phù hợp và không nên xem, em có thể gặp những tác hại gì?', options: { A: 'Em có thể bị dụ dỗ, hướng dẫn làm theo những việc không đúng.', B: 'Máy tính của em có thể bị hỏng.', C: 'Em không bị gì.', D: 'Em bị lãng phí thời gian.' }, answer: 'A' },
+          { id: 'th_14', topic: 'th_tn', num: 14, type: 'multi_select', question: 'Khi di chuyển con trỏ chuột trên trang web, những dấu hiệu/vị trí nào cho biết đó là siêu liên kết (chọn 2 ý)?', promptA: 'Dấu hiệu nhận biết siêu liên kết trên trang web:', itemsB: [{ id: 'A', text: 'A. Con trỏ chuột biến thành hình bàn tay chỉ ngón trỏ' }, { id: 'B', text: 'B. Con trỏ chuột giữ nguyên hình mũi tên trên nền trắng trống' }, { id: 'C', text: 'C. Con trỏ chuột biến thành chữ I ở đoạn văn bản thường' }, { id: 'D', text: 'D. Dòng chữ đổi màu / gạch chân hoặc hình ảnh có gắn đường dẫn liên kết' }], answer: ['A', 'D'], answerText: 'A và D' },
+          { id: 'th_15', topic: 'th_tn', num: 15, type: 'mcq', question: 'Từ khóa là gì?', options: { A: 'là từ mô tả chiếc chìa khóa', B: 'là một từ hoặc cụm từ liên quan đến nội dung cần tìm kiếm do người sử dụng cung cấp', C: 'là tập hợp các từ mà máy tìm kiếm quy định trước', D: 'là một biểu tượng trong máy tìm kiếm' }, answer: 'B' },
+          { id: 'th_16', topic: 'th_tn', num: 16, type: 'mcq', question: 'Đánh dấu vào đáp án đúng: Từ khoá là gì?', options: { A: 'Từ mô tả chiếc chìa khoá.', B: 'Một từ hoặc cụm từ thể hiện nội dung muốn tìm kiếm.', C: 'Tập hợp các từ mà máy tìm kiếm quy định trước.', D: 'Một biểu tượng trong máy tìm kiếm.' }, answer: 'B' },
+          { id: 'th_17', topic: 'th_tn', num: 17, type: 'mcq', question: 'Nếu muốn tìm kiếm thông tin về Bảo tàng Dân tộc học Việt Nam thì từ khóa nào là phù hợp nhất?', options: { A: 'Bảo tàng', B: 'Bảo tàng Dân tộc học Việt Nam', C: 'Bảo tàng Việt Nam', D: 'Các dân tộc ở Việt Nam' }, answer: 'B' },
+          { id: 'th_18', topic: 'th_tn', num: 18, type: 'ordering', question: 'Sắp xếp các bước theo đúng thứ tự (1 → 4) để tìm kiếm thông tin:', items: [{ id: 'a', text: 'a) Truy cập vào máy tìm kiếm' }, { id: 'b', text: 'b) Gõ từ khóa vào ô tìm kiếm' }, { id: 'c', text: 'c) Xác định từ khóa' }, { id: 'd', text: 'd) Nháy chuột vào một siêu liên kết để mở trang web xem thông tin chi tiết' }], correctOrder: ['c', 'a', 'b', 'd'], answerText: 'Thứ tự đúng: c → a → b → d' },
+          { id: 'th_19', topic: 'th_tn', num: 19, type: 'ordering', question: 'Em hãy sắp xếp lại các thao tác sau cho đúng thứ tự thực hiện (1 → 4) khi tìm thông tin bằng máy tìm kiếm:', items: [{ id: 'a', text: 'a) Xác định chủ đề (từ khoá) cần tìm kiếm.' }, { id: 'b', text: 'b) Nhập từ khoá cần tìm kiếm vào ô tìm kiếm rồi nhấn phím Enter, trên trang web sẽ xuất hiện danh sách các liên kết.' }, { id: 'c', text: 'c) Nháy chuột vào một liên kết trong danh sách trên để xem thông tin chi tiết.' }, { id: 'd', text: 'd) Mở trình duyệt và gõ địa chỉ của máy tìm kiếm.' }], correctOrder: ['d', 'a', 'b', 'c'], answerText: 'Thứ tự đúng: d → a → b → c' },
+          { id: 'th_20', topic: 'th_tn', num: 20, type: 'mcq', question: 'Kết quả của việc tìm kiếm bằng máy tìm kiếm là:', options: { A: 'Danh sách tên tác giả các bài viết có chứa từ khoá tìm kiếm.', B: 'Danh sách các liên kết dẫn đến trang web có chứa từ khoá tìm kiếm.', C: 'Nội dung của một trang web có chứa từ khoá tìm kiếm.' }, answer: 'B' },
+          { id: 'th_21', topic: 'th_tn', num: 21, type: 'mcq', question: 'Bạn nào sau đây có thao tác không đúng?', options: { A: 'Minh sao chép một tệp trong thư mục Video đến thư mục của mình', B: 'An xóa các thư mục và tệp nháp trong thư mục của mình', C: 'Huy xóa tệp trong thư mục Windows ở ổ đĩa C', D: 'Khoa đổi tên thư mục con trong thư mục của mình' }, answer: 'C' },
+          { id: 'th_22', topic: 'th_tn', num: 22, type: 'matching', visual: 'it_file_icons', question: 'Em hãy nối các nút lệnh quản lý tệp và thư mục với chức năng của chúng cho phù hợp:', leftItems: [{ id: '1', text: '1. Copy / Paste' }, { id: '2', text: '2. Move to' }, { id: '3', text: '3. Delete' }, { id: '4', text: '4. Rename' }, { id: '5', text: '5. New folder' }], rightItems: [{ id: 'a', text: 'a. Sao chép' }, { id: 'b', text: 'b. Di chuyển' }, { id: 'c', text: 'c. Xoá' }, { id: 'd', text: 'd. Đổi tên' }, { id: 'e', text: 'e. Tạo thư mục mới' }], answer: { '1': 'a', '2': 'b', '3': 'c', '4': 'd', '5': 'e' }, answerText: '1-a (Sao chép); 2-b (Di chuyển); 3-c (Xoá); 4-d (Đổi tên); 5-e (Tạo thư mục mới)' },
+          { id: 'th_23', topic: 'th_tn', num: 23, type: 'mcq', question: 'Theo em khi thao tác nhầm với tệp và thư mục có thể dẫn đến những tác hại nào?', options: { A: 'Làm mất thông tin', B: 'Lỗi chương trình máy tính', C: 'Khó quản lí tệp và thư mục', D: 'Tất cả các đáp án trên' }, answer: 'D' },
+          { id: 'th_24', topic: 'th_tn', num: 24, type: 'mcq', question: 'Khi em muốn tệp và thư mục tồn tại cả ở thư mục cũ và thư mục mới em sử dụng thao tác nào?', options: { A: 'Sao chép', B: 'Di chuyển', C: 'Xóa', D: 'Đổi tên' }, answer: 'A' },
+          { id: 'th_24b', topic: 'th_tn', num: '24b', type: 'mcq', question: 'Để xoá tệp / thư mục, em thực hiện như thế nào?', options: { A: 'Chọn tệp/thư mục muốn xoá, chọn lệnh Delete (X)', B: 'Chọn tệp/thư mục muốn xoá, chọn lệnh Paste', C: 'Chọn tệp/thư mục muốn xoá, chọn lệnh Rename' }, answer: 'A' },
+          { id: 'th_25', topic: 'th_tn', num: 25, type: 'mcq', question: 'Dùng phần mềm có bản quyền tránh được những rủi ro nào sau đây?', options: { A: 'Máy tính bị nhiễm virus', B: 'Bị đánh cắp thông tin', C: 'Vi phạm pháp luật', D: 'Tất cả các đáp án trên' }, answer: 'D' },
+          { id: 'th_26', topic: 'th_tn', num: 26, type: 'mcq', question: 'Một hành vi xâm phạm bản quyền phần mềm là:', options: { A: 'cài đặt phần mềm miễn phí có sẵn.', B: 'xin phép tác giả cho phép sử dụng.', C: 'bẻ khóa phần mềm có bản quyền.', D: 'trả phí quyền sử dụng phần mềm.' }, answer: 'C' },
+          { id: 'th_27', topic: 'th_tn', num: 27, type: 'mcq', question: 'Chúng ta nên sử dụng phần mềm có bản quyền vì những lí do nào sau đây?', options: { A: 'Được hỗ trợ nếu phần mềm đó bị trục trặc', B: 'Bảo vệ người sản xuất phần mềm', C: 'Giữ an toàn thông tin trong máy tính (Cả A, B, C đều đúng)', D: 'Được xem nhiều đoạn video quảng cáo' }, answer: 'C' },
+          { id: 'th_28', topic: 'th_tn', num: 28, type: 'mcq', question: 'Phát biểu nào đúng trong các phát biểu sau?', options: { A: 'Tất cả các phần mềm đều miễn phí.', B: 'Không có phần mềm nào miễn phí.', C: 'Có phần mềm miễn phí và có phần mềm không miễn phí.' }, answer: 'C' },
+          { id: 'th_29', topic: 'th_tn', num: 29, type: 'multi_select', question: 'Đánh dấu vào các phát biểu đúng về bản quyền phần mềm (chọn 2 ý):', promptA: 'Phát biểu đúng về quyền tác giả phần mềm:', itemsB: [{ id: '1', text: '1. Phần mềm là sản phẩm trí tuệ, tài sản của tác giả.' }, { id: '2', text: '2. Quyền cho phép sử dụng phần mềm thuộc về tác giả phần mềm.' }, { id: '3', text: '3. Mọi phần mềm đều có thể tự ý sao chép bán lại.' }, { id: '4', text: '4. Phần mềm bẻ khóa luôn an toàn tuyệt đối.' }], answer: ['1', '2'], answerText: 'Ý 1 và Ý 2' },
+          { id: 'th_30', topic: 'th_tn', num: 30, type: 'mcq', question: 'Chúng ta nên sử dụng phần mềm có bản quyền vì những lí do nào sau đây?', options: { A: 'Được sử dụng đầy đủ tính năng của phần mềm.', B: 'Được hỗ trợ nếu phần mềm bị trục trặc.', C: 'Tránh được nguy cơ mất an toàn thông tin trong máy tính.', D: 'Tất cả các đáp án trên' }, answer: 'D' },
+          { id: 'th_31', topic: 'th_tn', num: 31, type: 'mcq', question: 'Đâu là biểu tượng của phần mềm trình chiếu PowerPoint?', options: { A: 'Biểu tượng chữ W màu xanh dương (Word)', B: 'Biểu tượng chữ P màu cam đỏ (PowerPoint)', C: 'Biểu tượng chữ X màu xanh lá (Excel)', D: 'Biểu tượng bảng vẽ (Paint)' }, answer: 'B' },
+          { id: 'th_32', topic: 'th_tn', num: 32, type: 'mcq', question: 'Để có từ “quê hương”, em gõ như thế nào theo kiểu Telex?', options: { A: 'quee huong.', B: 'quee huwowng.', C: 'que huwowng.', D: 'Tất cả các đáp án trên đều sai' }, answer: 'B' },
+          { id: 'th_33', topic: 'th_tn', num: 33, type: 'mcq', question: 'Để gõ được tiếng Việt trên máy tính, em cần phần mềm hỗ trợ nào?', options: { A: 'Unikey.', B: 'Vietkey.', C: 'Evkey.', D: 'Tất cả các đáp án trên đều đúng.' }, answer: 'D' },
+          { id: 'th_34', topic: 'th_tn', num: 34, type: 'mcq', question: 'Đâu là kiểu gõ tiếng Việt phổ biến?', options: { A: 'Telex.', B: 'VNI.', C: 'A và B đúng.', D: 'A và B sai.' }, answer: 'C' },
+          { id: 'th_35', topic: 'th_tn', num: 35, type: 'mcq', question: 'Nội dung trên trang chiếu có thể là:', options: { A: 'Văn bản, hình ảnh, âm thanh', B: 'Biểu đồ, trang vẽ, ca khúc nhạc.', C: 'Văn bản, hình ảnh, biểu đồ, âm thanh, đoạn phim ...', D: 'Hình ảnh, âm thanh.' }, answer: 'C' },
+          { id: 'th_36', topic: 'th_tn', num: 36, type: 'mcq', question: 'Khi em muốn 1 đoạn nội dung văn bản KIỂU CHỮ NGHIÊNG đi, em nên chọn lệnh nào?', options: { A: 'Bold (B).', B: 'Underline (U).', C: 'Italic (I).', D: 'Font Size.' }, answer: 'C' },
+          { id: 'th_37', topic: 'th_tn', num: 37, type: 'mcq', question: 'Chức năng của nút lệnh Underline (U) là gì?', options: { A: 'Gạch đầu dòng.', B: 'Kiểu chữ nghiêng.', C: 'Kiểu gạch chân.', D: 'Cỡ chữ.' }, answer: 'C' },
+          { id: 'th_38', topic: 'th_tn', num: 38, type: 'mcq', question: 'Chức năng định dạng của nút lệnh Bullets (danh sách dấu chấm đầu dòng) là gì?', options: { A: 'Gạch đầu dòng.', B: 'Kiểu chữ nghiêng.', C: 'Kiểu chữ đậm.', D: 'Cỡ chữ.' }, answer: 'A' },
+          { id: 'th_39', topic: 'th_tn', num: 39, type: 'mcq', question: 'Phát biểu nào sau đây là đúng?', options: { A: 'Việc thay đổi phông chữ, kiểu chữ, màu chữ và cỡ chữ cho văn bản trên trang chiếu giúp trang chiếu dễ đọc hơn.', B: 'Việc thay đổi phông chữ, kiểu chữ, màu chữ và cỡ chữ cho văn bản trên trang chiếu giúp trang chiếu dễ nhớ hơn.', C: 'Việc thay đổi phông chữ, kiểu chữ, màu chữ và cỡ chữ cho văn bản trên trang chiếu giúp trang chiếu đẹp hơn.', D: 'Cả A, B và C đều đúng.' }, answer: 'D' },
+          { id: 'th_40', topic: 'th_tn', num: 40, type: 'mcq', question: 'Định dạng nào phù hợp khi tạo bài trình chiếu?', options: { A: 'Tiêu đề kiểu chữ thường, nội dung kiểu chữ đậm.', B: 'Tiêu đề kiểu chữ đậm, nội dung kiểu chữ đậm.', C: 'Tiêu đề kiểu chữ đậm, nội dung kiểu chữ thường.', D: 'Tiêu đề kiểu chữ thường, nội dung kiểu chữ thường.' }, answer: 'C' },
+
+          // PHẦN B & C: TỰ LUẬN & THỰC HÀNH (5 BÀI)
+          { id: 'th_41', topic: 'th_tl', num: 41, type: 'essay', question: '[Tự luận] Em hãy nêu các bước tìm kiếm thông tin trên Internet?', answerText: 'Các bước tìm kiếm thông tin trên Internet:\n• Bước 1: Truy cập trình duyệt web (ví dụ: Google Chrome).\n• Bước 2: Nhập “từ khóa” cần tìm vào ô tìm kiếm.\n• Bước 3: Ấn phím Enter.\n• Bước 4: Nháy chuột (click) chọn trang web cần tìm trong danh sách kết quả.' },
+          { id: 'th_42', topic: 'th_tl', num: 42, type: 'essay', question: '[Tự luận] Em hãy nêu các bước tạo thư mục mới?', answerText: 'Các bước tạo thư mục mới:\n• Bước 1: Nháy đúp chọn This PC → Chọn ổ đĩa D (hoặc nơi cần tạo).\n• Bước 2: Nháy chuột chọn lệnh New trên thanh công cụ.\n• Bước 3: Chọn Folder (hoặc nhấn tổ hợp phím Ctrl + Shift + N).\n• Bước 4: Gõ tên thư mục, rồi nhấn phím Enter.' },
+          { id: 'th_43', topic: 'th_tl', num: 43, type: 'essay', question: '[Tự luận] Em hãy nêu các bước chèn ảnh vào slide trình chiếu PowerPoint?', answerText: 'Các bước chèn ảnh vào trang chiếu:\n• Bước 1: Đặt con trỏ tại trang chiếu muốn chèn hình, chọn thẻ Insert.\n• Bước 2: Chọn nút lệnh Pictures.\n• Bước 3: Mở thư mục chứa tệp ảnh, chọn hình ảnh cần chèn.\n• Bước 4: Chọn nút lệnh Insert để đưa ảnh vào trang chiếu.' },
+          { id: 'th_th1', topic: 'th_tl', num: 'TH 1', type: 'essay', question: '[Bài thực hành 1] Tạo 4 trang chiếu giới thiệu Hồ Hoàn Kiếm theo cấu trúc gợi ý.', answerText: 'Hướng dẫn thực hành 4 trang chiếu:\n• Trang 1 (Tiêu đề): "Hồ Hoàn Kiếm" + Chèn ảnh Tháp Rùa / Hồ Hoàn Kiếm.\n• Trang 2 (Thông tin): Tên gọi khác: Hồ Gươm; Toạ lạc ngay trung tâm Thủ đô Hà Nội.\n• Trang 3 (Những điểm đến nổi bật): Đền Ngọc Sơn, Cầu Thê Húc, Tháp Bút (kèm hình minh họa).\n• Trang 4 (Kết thúc): "Mời các bạn đến thăm Hồ Hoàn Kiếm!"' },
+          { id: 'th_th2', topic: 'th_tl', num: 'TH 2', type: 'essay', question: '[Bài thực hành 2] Tạo 4 trang chiếu chủ đề "Cảnh đẹp quê hương" (Huế) và định dạng phông chữ, cỡ chữ theo mẫu.', answerText: 'Hướng dẫn định dạng 4 trang chiếu mẫu:\n• Trang 1: Tiêu đề "Cảnh đẹp quê hương" (Phông Amazone, cỡ chữ 72, kiểu chữ đậm) + Họ tên, Lớp.\n• Trang 2: "Một số cảnh đẹp ở Huế" (Phông Arial, cỡ chữ 48, có gạch đầu dòng: Sông Hương, Đồi Vọng Cảnh, Núi Ngự Bình, Cầu Tràng Tiền, Điện Hòn Chén).\n• Trang 3: Chèn ảnh "Cầu Tràng Tiền" (Chú thích phông Arial, cỡ chữ 48).\n• Trang 4: "Mời bạn đến thăm Huế nhé!" (Phông Arial, cỡ chữ 60).' }
+        ]
+      },
+      {
+        id: 'congnghe',
+        name: 'Công nghệ',
+        shortName: 'Công nghệ',
+        icon: '🌻',
+        topics: [
+          { id: 'cn_1_1', label: 'CĐ 1: Hoa và cây cảnh - P1 (13 câu)' },
+          { id: 'cn_1_2', label: 'CĐ 1: Hoa và cây cảnh - P2 (11 câu)' },
+          { id: 'cn_2_1', label: 'CĐ 2: Trồng hoa trong chậu - P1 (19 câu)' },
+          { id: 'cn_2_2', label: 'CĐ 2: Trồng hoa trong chậu - P2 & 3 (15 câu)' }
+        ],
+        questions: [
+          // CHỦ ĐỀ 1 - PHẦN 1 (13 CÂU)
+          { id: 'cn_1', topic: 'cn_1_1', num: 1, type: 'mcq', question: 'Hoa và cây cảnh thường được sử dụng để làm gì?', options: { a: 'Trang trí cảnh quan.', b: 'Làm đồ dùng học tập.', c: 'Chế tạo máy móc.', d: 'Xây dựng nhà cửa.' }, answer: 'a' },
+          { id: 'cn_2', topic: 'cn_1_1', num: 2, type: 'mcq', question: 'Hoa và cây cảnh có tác dụng nào đối với không khí?', options: { a: 'Làm không khí nóng hơn.', b: 'Góp phần làm sạch không khí.', c: 'Làm không khí có nhiều bụi hơn.', d: 'Làm giảm lượng ô-xi trong không khí.' }, answer: 'b' },
+          { id: 'cn_3', topic: 'cn_1_1', num: 3, type: 'mcq', question: 'Hoa và cây cảnh thường được trồng ở đâu?', options: { a: 'Trong lớp học, sân trường, công viên.', b: 'Trong nhà kho tối.', c: 'Trên mặt đường giao thông.', d: 'Trong khu vực chứa rác.' }, answer: 'a' },
+          { id: 'cn_4', topic: 'cn_1_1', num: 4, type: 'mcq', question: 'Đặc điểm nào sau đây giúp nhận biết cây hoa hồng?', options: { a: 'Thân cây có gai, lá có mép răng cưa.', b: 'Thân cây mềm, lá dài như sợi dây.', c: 'Lá cây hình kim, không có hoa.', d: 'Thân cây mọc dưới nước.' }, answer: 'a' },
+          { id: 'cn_5', topic: 'cn_1_1', num: 5, type: 'mcq', question: 'Hoa đào thường nở vào mùa nào?', options: { a: 'Mùa hè.', b: 'Mùa thu.', c: 'Mùa xuân.', d: 'Mùa đông.' }, answer: 'c' },
+          { id: 'cn_6', topic: 'cn_1_1', num: 6, type: 'mcq', question: 'Loài hoa nào thường được trồng phổ biến ở miền Nam và có hoa màu vàng vào mùa xuân?', options: { a: 'Hoa sen.', b: 'Hoa mai.', c: 'Hoa đào.', d: 'Hoa hồng.' }, answer: 'b' },
+          { id: 'cn_7', topic: 'cn_1_1', num: 7, type: 'mcq', question: 'Loài hoa nào thường sống dưới nước, được trồng ở ao, hồ, đầm?', options: { a: 'Hoa hồng.', b: 'Hoa mai.', c: 'Hoa đào.', d: 'Hoa sen.' }, answer: 'd' },
+          { id: 'cn_8', topic: 'cn_1_1', num: 8, type: 'mcq', question: 'Loài cây nào lá có dạng gai?', options: { a: 'Cây bàng.', b: 'Cây sung.', c: 'Cây si.', d: 'Cây xương rồng.' }, answer: 'd' },
+          { id: 'cn_9', topic: 'cn_1_1', num: 9, type: 'mcq', question: 'Loài hoa nào nở hướng về phía mặt trời?', options: { a: 'Hoa cúc hoạ mi.', b: 'Hoa hướng dương.', c: 'Hoa sen.', d: 'Hoa phượng.' }, answer: 'b' },
+          { id: 'cn_10', topic: 'cn_1_1', num: 10, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S vào ô trống:', statements: [{ id: 'a', text: 'a. Hoa hướng dương luôn hướng về phía mặt trời.', answer: 'Đ' }, { id: 'b', text: 'b. Hoa mười giờ thường nở vào buổi tối.', answer: 'S' }, { id: 'c', text: 'c. Hoa sen có thể sống và nở hoa trong ao, hồ.', answer: 'Đ' }], answerText: 'a. Đ, b. S, c. Đ' },
+          { id: 'cn_11', topic: 'cn_1_1', num: 11, type: 'fill_blank', question: 'Điền các từ cho trong ngoặc (làm đẹp, trang trí, tặng quà) vào chỗ chấm sao cho thích hợp:', template: 'Hoa và cây cảnh được sử dụng để (1) ___ cảnh quan, (2) ___ không gian sống.', wordBank: ['làm đẹp', 'trang trí', 'tặng quà'], answers: ['trang trí', 'làm đẹp'] },
+          { id: 'cn_12', topic: 'cn_1_1', num: 12, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S vào ô trống:', statements: [{ id: 'a', text: 'a. Hoa đào thường nở vào mùa xuân.', answer: 'Đ' }, { id: 'b', text: 'b. Hoa phượng thường nở vào mùa đông.', answer: 'S' }], answerText: 'a. Đ, b. S' },
+          { id: 'cn_13', topic: 'cn_1_1', num: 13, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S vào ô trống:', statements: [{ id: 'a', text: 'a. Hoa hướng dương luôn hướng về phía mặt trời.', answer: 'Đ' }, { id: 'b', text: 'b. Hoa mười giờ thường nở vào buổi tối.', answer: 'S' }], answerText: 'a. Đ, b. S' },
+
+          // CHỦ ĐỀ 1 - PHẦN 2 (11 CÂU)
+          { id: 'cn_14', topic: 'cn_1_2', num: 1, type: 'mcq', question: 'Cây cảnh có rất nhiều loại khác nhau, người ta phân biệt các loại cây cảnh nhờ vào đặc điểm:', options: { a: 'Đặc trưng về thân.', b: 'Đặc trưng về lá.', c: 'Đặc trưng về hoa.', d: 'Tất cả các đáp án trên đều đúng.' }, answer: 'd' },
+          { id: 'cn_15', topic: 'cn_1_2', num: 2, type: 'mcq', question: 'Cây cảnh có rất nhiều loại khác nhau, người ta phân biệt các loại cây cảnh nhờ vào đặc điểm nào?', options: { a: 'Đặc trưng về thân.', b: 'Đặc trưng về lá.', c: 'Đặc trưng về hoa.', d: 'Tất cả các đáp án trên đều đúng.' }, answer: 'd' },
+          { id: 'cn_16', topic: 'cn_1_2', num: 3, type: 'true_false', question: 'Ghi Đ vào ý đúng, S vào ý sai:', statements: [{ id: 'a', text: 'a) Hoa hồng có thể có nhiều màu sắc khác nhau.', answer: 'Đ' }, { id: 'b', text: 'b) Hoa sen thường được trồng ở nơi khô hạn.', answer: 'S' }, { id: 'c', text: 'c) Cây xương rồng là một loại cây cảnh phổ biến.', answer: 'Đ' }, { id: 'd', text: 'd) Hoa đào thường nở vào mùa hè.', answer: 'S' }], answerText: 'a) Đ; b) S; c) Đ; d) S' },
+          { id: 'cn_17', topic: 'cn_1_2', num: 4, type: 'true_false', question: 'Ghi Đ vào ý đúng, S vào ý sai:', statements: [{ id: 'a', text: 'a) Hoa và cây cảnh góp phần làm đẹp cảnh quan.', answer: 'Đ' }, { id: 'b', text: 'b) Hoa và cây cảnh chỉ có tác dụng trang trí, không có lợi ích nào khác.', answer: 'S' }, { id: 'c', text: 'c) Trồng nhiều cây xanh góp phần làm sạch không khí.', answer: 'Đ' }, { id: 'd', text: 'd) Chúng ta cần chăm sóc và bảo vệ hoa, cây cảnh.', answer: 'Đ' }], answerText: 'a) Đ; b) S; c) Đ; d) Đ' },
+          { id: 'cn_18', topic: 'cn_1_2', num: 5, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S vào ô trống:', statements: [{ id: 'a', text: 'a. Hoa và cây cảnh giúp làm đẹp không gian, cải thiện không khí, giảm căng thẳng và nâng cao tinh thần.', answer: 'Đ' }, { id: 'b', text: 'b. Hoa và cây cảnh chỉ có giá trị trang trí, không mang lại lợi ích gì cho sức khỏe con người.', answer: 'S' }], answerText: 'a. Đ, b. S' },
+          { id: 'cn_19', topic: 'cn_1_2', num: 6, type: 'fill_blank', question: 'Điền từ thích hợp vào chỗ trống:', template: 'Hoa sen là biểu tượng của sự (1) ___, (2) ___ và tinh thần vượt khó vươn lên.', wordBank: ['trong sáng', 'thanh cao', 'rực rỡ', 'mạnh mẽ'], answers: ['trong sáng', 'thanh cao'] },
+          { id: 'cn_20', topic: 'cn_1_2', num: 7, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Lợi ích của hoa và cây cảnh đối với đời sống là gì?', itemsB: [{ id: '1', text: '1. Trang trí cảnh quan.' }, { id: '2', text: '2. Chỉ có hoa khô làm đồ ăn, thức uống.' }, { id: '3', text: '3. Chăm sóc sức khỏe.' }], answer: ['1', '3'], answerText: 'A nối với 1 và 3' },
+          { id: 'cn_21', topic: 'cn_1_2', num: 8, type: 'essay', question: '[Tự luận] Em hãy kể tên hai loài hoa và hai loại cây cảnh phổ biến mà em biết.', answerText: '• Các loài hoa phổ biến: Hoa mai, hoa đào, hoa cúc, hoa vạn thọ, hoa hồng,…\n• Một số cây cảnh phổ biến: cây trầu bà, cây lưỡi hổ, cây phát tài, cây sen đá, cây xương rồng, cây sống đời,…' },
+          { id: 'cn_22', topic: 'cn_1_2', num: 9, type: 'essay', question: '[Tự luận] Em hãy nêu hai lợi ích của hoa và cây cảnh đối với đời sống con người.', answerText: '• Làm đẹp cảnh quan, không gian sống.\n• Góp phần làm sạch không khí, cung cấp ô-xi, tạo bóng mát, giúp con người thư giãn, giảm căng thẳng.' },
+          { id: 'cn_23', topic: 'cn_1_2', num: 10, type: 'essay', question: '[Tự luận] Hãy cho biết một số công dụng của hoa.', answerText: 'Hoa vừa giúp làm đẹp, trang trí hay làm quà tặng, vừa giúp thư giãn, giảm căng thẳng nhờ hương thơm. Một số hoa còn dùng trong ẩm thực, làm trà, nấu món ăn hoặc chiết xuất tinh dầu.' },
+          { id: 'cn_24', topic: 'cn_1_2', num: 11, type: 'essay', question: '[Tự luận] Bài ca dao “Trong đầm gì đẹp bằng sen...” nói đến những đặc điểm gì của bông sen và mang đến ý nghĩa gì?', answerText: '• Đặc điểm: Lá xanh, bông trắng, nhụy vàng.\n• Ý nghĩa: Bông sen đơn sơ, chân chất như người dân lao động mang nét đẹp bình dị, thôn dã, lúc nào cũng tỏa hương thơm đặc biệt, gần bùn mà chẳng hôi tanh mùi bùn.' },
+
+          // CHỦ ĐỀ 2: TRỒNG HOA VÀ CÂY CẢNH TRONG CHẬU - PHẦN 1 (19 CÂU)
+          { id: 'cn_25', topic: 'cn_2_1', num: 1, type: 'mcq', question: 'Chậu trồng hoa, cây cảnh thường được làm từ vật liệu nào?', options: { a: 'Gốm, sứ, nhựa, xi măng.', b: 'Giấy, vải, bông.', c: 'Thủy tinh mỏng, giấy.', d: 'Len, sợi, vải.' }, answer: 'a' },
+          { id: 'cn_26', topic: 'cn_2_1', num: 2, type: 'mcq', question: 'Bộ phận nào của chậu giúp thoát nước thừa?', options: { a: 'Miệng chậu.', b: 'Thành chậu.', c: 'Lỗ thoát nước ở đáy chậu.', d: 'Vành chậu.' }, answer: 'c' },
+          { id: 'cn_27', topic: 'cn_2_1', num: 3, type: 'mcq', question: 'Vật liệu nào sau đây có thể dùng làm giá thể trồng hoa, cây cảnh?', options: { a: 'Xơ dừa.', b: 'Sắt.', c: 'Thủy tinh.', d: 'Nhựa cứng.' }, answer: 'a' },
+          { id: 'cn_28', topic: 'cn_2_1', num: 4, type: 'mcq', question: 'Dụng cụ nào dùng để xúc và cho giá thể vào chậu?', options: { a: 'Bình tưới cây.', b: 'Xẻng nhỏ.', c: 'Kéo học sinh.', d: 'Thước kẻ.' }, answer: 'b' },
+          { id: 'cn_29', topic: 'cn_2_1', num: 5, type: 'mcq', question: 'Trước khi gieo hạt hoa, cây cảnh cần chuẩn bị những gì?', options: { a: 'Hạt giống, chậu, giá thể và dụng cụ cần thiết.', b: 'Chỉ cần chậu trồng cây và đất.', c: 'Chỉ hạt giống và bình tưới nước.', d: 'Chỉ cần chậu và đất khô.' }, answer: 'a' },
+          { id: 'cn_30', topic: 'cn_2_1', num: 6, type: 'mcq', question: 'Trước khi gieo, hạt giống có thể được xử lí bằng cách nào?', options: { a: 'Phơi dưới nắng gắt.', b: 'Ngâm trong nước ấm theo hướng dẫn.', c: 'Để trong tủ lạnh.', d: 'Rửa bằng nước xà phòng.' }, answer: 'b' },
+          { id: 'cn_31', topic: 'cn_2_1', num: 7, type: 'mcq', question: 'Sau khi gieo hạt vào chậu, cần làm gì?', options: { a: 'Để hạt lộ hoàn toàn trên bề mặt.', b: 'Lấp giá thể kín hạt và tưới nhẹ nước.', c: 'Đổ thật nhiều nước vào chậu.', d: 'Không cần chăm sóc.' }, answer: 'b' },
+          { id: 'cn_32', topic: 'cn_2_1', num: 8, type: 'mcq', question: 'Khi cây bị thiếu ánh sáng, cây thường có biểu hiện nào?', options: { a: 'Thân khỏe, lá xanh đậm.', b: 'Thân yếu, vươn dài, dễ đổ.', c: 'Lá xanh tốt hơn.', d: 'Cây phát triển bình thường.' }, answer: 'b' },
+          { id: 'cn_33', topic: 'cn_2_1', num: 9, type: 'mcq', question: 'Dụng cụ nào phù hợp để tưới nước cho hoa, cây cảnh trong chậu?', options: { a: 'Bình tưới cây.', b: 'Búa.', c: 'Kìm.', d: 'Cưa.' }, answer: 'a' },
+          { id: 'cn_34', topic: 'cn_2_1', num: 10, type: 'mcq', question: 'Dụng cụ dùng để cắt tỉa các loại cây cảnh là:', options: { a: 'Kìm bấm cành cây.', b: 'Kéo cắt tỉa cây cảnh.', c: 'Cào đất.', d: 'Xẻng.' }, answer: 'b' },
+          { id: 'cn_35', topic: 'cn_2_1', num: 11, type: 'mcq', visual: 'tech_shears', question: 'Dụng cụ trồng cây trong hình dưới đây là:', options: { a: 'Chĩa ba', b: 'Kéo cắt cành', c: 'Xẻng nhỏ', d: 'Kìm tỉa cành' }, answer: 'b' },
+          { id: 'cn_36', topic: 'cn_2_1', num: 12, type: 'mcq', question: 'Việc cắt tỉa hoa đã tàn, lá già có tác dụng gì?', options: { a: 'Làm cây nhanh héo.', b: 'Giúp cây gọn gàng, đẹp và phát triển tốt.', c: 'Làm cây ngừng sinh trưởng.', d: 'Làm cây mất hết chất dinh dưỡng.' }, answer: 'b' },
+          { id: 'cn_37', topic: 'cn_2_1', num: 13, type: 'mcq', question: 'Sau khi trồng cây vào chậu, cần thực hiện công việc gì?', options: { a: 'Tưới nhẹ nước quanh gốc cây.', b: 'Nhổ cây lên kiểm tra.', c: 'Để cây khô hoàn toàn.', d: 'Đổ đầy nước vào chậu.' }, answer: 'a' },
+          { id: 'cn_38', topic: 'cn_2_1', num: 14, type: 'mcq', question: 'Mỗi ngày nên tưới nước cho hạt mới gieo vào những thời điểm nào?', options: { a: 'Buổi trưa nắng gắt.', b: 'Ban đêm lúc nửa đêm.', c: 'Sáng sớm và chiều mát.', d: 'Bất cứ lúc nào rảnh rỗi.' }, answer: 'c' },
+          { id: 'cn_39', topic: 'cn_2_1', num: 15, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S — Sau khi gieo hạt, cần đặt chậu cây ở nơi:', statements: [{ id: 'a', text: 'a. Có ánh sáng vừa phải, thoáng mát.', answer: 'Đ' }, { id: 'b', text: 'b. Nơi có nắng gắt trực tiếp.', answer: 'S' }], answerText: 'a. Đ ; b. S' },
+          { id: 'cn_40', topic: 'cn_2_1', num: 16, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S — Loại chậu phù hợp trồng hoa để bàn là:', statements: [{ id: 'a', text: 'a. Chậu xi măng cỡ lớn, không có lỗ thoát nước.', answer: 'S' }, { id: 'b', text: 'b. Chậu nhỏ, dễ dàng để trên mặt bàn, không chiếm nhiều diện tích.', answer: 'Đ' }], answerText: 'a. S, b. Đ' },
+          { id: 'cn_41', topic: 'cn_2_1', num: 17, type: 'multi_select', question: 'Chọn ý ở cột B sao cho phù hợp với thông tin ở cột A:', promptA: 'Giá thể giữ nước tốt là:', itemsB: [{ id: '1', text: '1. Đá nhỏ' }, { id: '2', text: '2. Đất mùn' }, { id: '3', text: '3. Rơm mục' }], answer: ['2', '3'], answerText: 'A nối với 2 (Đất mùn) và 3 (Rơm mục)' },
+          { id: 'cn_42', topic: 'cn_2_1', num: 18, type: 'fill_blank', question: 'Điền từ trong ngoặc (tơi xốp, khó thoát nước, dễ thoát nước, thoáng khí) vào chỗ chấm sao cho thích hợp:', template: 'Giá thể vỏ trấu, vụn than, sỏi, cát, đá nhỏ có đặc điểm là (1) ___, (2) ___, (3) ___.', wordBank: ['tơi xốp', 'khó thoát nước', 'dễ thoát nước', ' thoáng khí'], answers: ['tơi xốp', 'thoáng khí', 'dễ thoát nước'] },
+          { id: 'cn_43', topic: 'cn_2_1', num: 19, type: 'true_false', question: 'Đúng ghi Đ, sai ghi S — Giá thể dùng để gieo hạt phải:', statements: [{ id: 'a', text: 'a. Tơi xốp, giữ ẩm tốt.', answer: 'Đ' }, { id: 'b', text: 'b. Cứng, nhiều sỏi đá.', answer: 'S' }, { id: 'c', text: 'c. Có khả năng thoát nước tốt.', answer: 'Đ' }], answerText: 'a. Đ ; b. S ; c. Đ' },
+
+          // CHỦ ĐỀ 2 - PHẦN 2 & PHẦN 3 VẬN DỤNG (15 CÂU)
+          { id: 'cn_44', topic: 'cn_2_2', num: 1, type: 'mcq', question: 'Khi sử dụng dụng cụ làm vườn, những điều chúng ta cần phải tuân thủ là:', options: { a: 'Sử dụng đúng cách, sử dụng tiết kiệm.', b: 'Sử dụng dụng cụ hợp lý, sử dụng kĩ lưỡng.', c: 'Đảm bảo an toàn lao động, sử dụng ngay ngắn.', d: 'Sử dụng đúng cách, hợp lý, đảm bảo an toàn lao động.' }, answer: 'd' },
+          { id: 'cn_45', topic: 'cn_2_2', num: 2, type: 'mcq', question: 'Cây trầu bà phù hợp với loại giá thể:', options: { a: 'Giá thể có độ tơi xốp, giữ nước vừa phải', b: 'Giá thể giữ nước tốt', c: 'Giá thể có độ tơi xốp, thoáng khí, thoát nước', d: 'Cả ba đáp án trên' }, answer: 'a' },
+          { id: 'cn_46', topic: 'cn_2_2', num: 3, type: 'mcq', question: 'Sau khi sử dụng dụng cụ làm vườn, chúng ta cần phải:', options: { a: 'Vệ sinh dụng cụ, cất gọn gàng, dọn dẹp xung quanh.', b: 'Để dụng cụ gọn gàng ngay tại chỗ để lần sau sử dụng luôn.', c: 'Không dọn dẹp xung quanh, không cất dụng cụ.', d: 'Vệ sinh dụng cụ qua loa, để không đúng nơi quy định.' }, answer: 'a' },
+          { id: 'cn_47', topic: 'cn_2_2', num: 4, type: 'matching', question: 'Nối nội dung ở cột A với nội dung phù hợp ở cột B:', leftItems: [{ id: '1', text: '1. Trang trí cảnh quan' }, { id: '2', text: '2. Làm sạch không khí' }, { id: '3', text: '3. Tạo cảm giác thư giãn' }, { id: '4', text: '4. Cung cấp ô-xi' }], rightItems: [{ id: 'a', text: 'a. Giúp không gian sống trong lành hơn' }, { id: 'b', text: 'b. Giúp con người cảm thấy thư giãn' }, { id: 'c', text: 'c. Làm đẹp trường học, công viên' }, { id: 'd', text: 'd. Cung cấp khí cần thiết cho sự sống' }], answer: { '1': 'c', '2': 'a', '3': 'b', '4': 'd' }, answerText: '1–c; 2–a; 3–b; 4–d' },
+          { id: 'cn_48', topic: 'cn_2_2', num: 5, type: 'matching', question: 'Nối nội dung ở cột A với nội dung phù hợp ở cột B (Các bước gieo hạt trong chậu):', leftItems: [{ id: '1', text: '1. Chuẩn bị' }, { id: '2', text: '2. Cho giá thể vào chậu' }, { id: '3', text: '3. Gieo hạt' }, { id: '4', text: '4. Tưới nước' }], rightItems: [{ id: 'a', text: 'a. Tưới nhẹ nước dạng phun sương' }, { id: 'b', text: 'b. Chuẩn bị hạt giống, chậu và dụng cụ' }, { id: 'c', text: 'c. Cho giá thể cách miệng chậu từ 2 cm đến 5 cm' }, { id: 'd', text: 'd. Gieo hạt đã xử lí và lấp kín hạt' }], answer: { '1': 'b', '2': 'c', '3': 'd', '4': 'a' }, answerText: '1–b; 2–c; 3–d; 4–a' },
+          { id: 'cn_49', topic: 'cn_2_2', num: 6, type: 'fill_blank', question: 'Điền các từ cho trong ngoặc (nảy mầm, phát triển, xử lí) vào chỗ chấm sao cho thích hợp:', template: 'Trước khi gieo hạt, cần (1) ___ hạt giống để loại bỏ mầm bệnh, giúp hạt nảy mầm nhanh và cây (2) ___ tốt hơn.', wordBank: ['nảy mầm', 'phát triển', 'xử lí'], answers: ['xử lí', 'phát triển'] },
+          { id: 'cn_50', topic: 'cn_2_2', num: 7, type: 'fill_blank', question: 'Điền các từ cho trong ngoặc (tơi xốp, thoát nước, giữ ẩm) vào chỗ chấm sao cho thích hợp:', template: 'Giá thể dùng để gieo hạt cần có đặc điểm (1) ___, (2) ___ tốt và thoát nước dễ dàng.', wordBank: ['tơi xốp', 'thoát nước', 'giữ ẩm'], answers: ['tơi xốp', 'giữ ẩm'] },
+          { id: 'cn_51', topic: 'cn_2_2', num: 8, type: 'fill_blank', question: 'Điền các từ cho trong ngoặc (tưới nước, rải, lấp kín) vào chỗ chấm sao cho thích hợp:', template: 'Khi gieo hạt, có thể (1) ___ hạt trên mặt giá thể, sau đó lấp kín hạt bằng giá thể và (2) ___ nhẹ dạng phun sương.', wordBank: ['tưới nước', 'rải', 'lấp kín'], answers: ['rải', 'tưới nước'] },
+          { id: 'cn_52', topic: 'cn_2_2', num: 9, type: 'fill_blank', question: 'Điền các từ cho trong ngoặc (ánh sáng, thoáng mát, gió) vào chỗ chấm sao cho thích hợp:', template: 'Sau khi gieo hạt, cần đặt chậu ở nơi (1) ___, có (2) ___ vừa phải và tránh gió mạnh.', wordBank: ['ánh sáng', 'thoáng mát', 'gió'], answers: ['thoáng mát', 'ánh sáng'] },
+          { id: 'cn_53', topic: 'cn_2_2', num: 10, type: 'true_false', question: 'Ghi Đ vào ý đúng, S vào ý sai:', statements: [{ id: 'a', text: 'a) Chậu trồng hoa, cây cảnh có nhiều chất liệu và kích thước khác nhau.', answer: 'Đ' }, { id: 'b', text: 'b) Chậu trồng cây không cần có lỗ thoát nước.', answer: 'S' }], answerText: 'a) Đ; b) S' },
+          { id: 'cn_54', topic: 'cn_2_2', num: 'VD 1', type: 'essay', question: '[Vận dụng 1] Khuôn viên trường em còn ít cây xanh và hoa. Em sẽ đề xuất trồng những loại hoa, cây cảnh nào và làm gì để bảo vệ cây?', answerText: '• Các loại hoa, cây cảnh đề xuất: Hoa mười giờ, hoa đồng tiền, hoa hồng, cây hoa giấy, cây lưỡi hổ, cây cau cảnh,...\n• Việc làm bảo vệ cây: Tưới nước và chăm sóc thường xuyên; nhổ cỏ, bắt sâu, cắt tỉa lá vàng, hoa tàn; không ngắt hoa, bẻ cành, giẫm đạp lên cây.' },
+          { id: 'cn_55', topic: 'cn_2_2', num: 'VD 2', type: 'essay', question: '[Vận dụng 2] Nếu bình tưới bị hỏng khiến nước chảy mạnh, làm đất bị xói và rễ cây trồi lên, em sẽ khắc phục ra sao?', answerText: '• Dừng tưới nước ngay, điều chỉnh lại vòi hoặc thay bình tưới có vòi phun nhẹ phù hợp.\n• Bổ sung thêm đất/giá thể, vun nhẹ quanh gốc để che kín rễ và giúp cây đứng vững.' },
+          { id: 'cn_56', topic: 'cn_2_2', num: 'VD 3', type: 'essay', question: '[Vận dụng 3] Lớp 4A tổ chức gieo hạt hoa mười giờ vào chậu để trang trí lớp học. Em hãy trình bày cách thực hiện và lưu ý để hạt nảy mầm tốt.', answerText: '• Chuẩn bị hạt hoa mười giờ, chậu có lỗ thoát nước, giá thể/đất tơi xốp và bình tưới.\n• Cho đất vào chậu cách miệng 2–5 cm, san phẳng mặt đất.\n• Gieo hạt đều, phủ một lớp đất mỏng kín hạt và tưới nhẹ dạng phun sương.\n• Giữ đất đủ ẩm, đặt chậu nơi thoáng mát và có ánh sáng vừa phải.' },
+          { id: 'cn_57', topic: 'cn_2_2', num: 'VD 4', type: 'essay', question: '[Vận dụng 4] Em được giao trồng một cây hoa vào chậu để trang trí góc học tập. Hãy trình bày cách thực hiện và chăm sóc cây.', answerText: '• Chuẩn bị cây hoa, chậu, đất trồng và dụng cụ cần thiết.\n• Cho đất vào chậu, tạo hố ở giữa và đặt cây thẳng đứng vào.\n• Bổ sung đất, nén nhẹ quanh gốc cho cây đứng vững và tưới nước nhẹ quanh gốc.\n• Đặt cây nơi có ánh sáng phù hợp, thường xuyên tưới nước và cắt tỉa lá úa.' },
+          { id: 'cn_58', topic: 'cn_2_2', num: 'VD 5', type: 'essay', question: '[Vận dụng 5] Lớp em xây dựng một góc thiên nhiên với nhiều chậu hoa, cây cảnh. Hãy đề xuất cách chăm sóc và bảo vệ cây.', answerText: '• Phân công các tổ thay phiên tưới nước, nhặt lá rụng, lau bụi trên lá và chăm sóc cây hằng ngày.\n• Không ngắt hoa, bẻ cành; sử dụng dụng cụ chăm sóc cây cẩn thận, an toàn, vệ sinh sạch và cất gọn sau khi dùng.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG ĐA MÔN (LƯU TRỮ RIÊNG TỪNG MÔN)
+    // =========================================================================
+    const appState = {
+      activeSubjectId: 'lsdl',
+      resetTarget: 'current', // 'current' | 'all'
+      subjects: {}
+    };
+
+    SUBJECTS.forEach(sub => {
+      appState.subjects[sub.id] = {
+        topicFilter: 'all',
+        statusFilter: 'all',
+        searchQuery: '',
+        showAllAnswers: false,
+        isShuffled: false,
+        questionOrder: sub.questions.map((_, idx) => idx),
+        userResponses: {},
+        revealedMap: {},
+        activeBlank: {}
+      };
+    });
+
+    function getActiveSubject() {
+      return SUBJECTS.find(s => s.id === appState.activeSubjectId);
+    }
+
+    function getActiveSubState() {
+      return appState.subjects[appState.activeSubjectId];
+    }
+
+    // =========================================================================
+    // TIỆN ÍCH CHUNG
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function normalizeText(str) {
+      if (!str) return '';
+      return str.toString().trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function isAnswerRevealed(qId) {
+      const s = getActiveSubState();
+      return s.showAllAnswers || !!s.revealedMap[qId];
+    }
+
+    function calcSubjectStats(subId) {
+      const sub = SUBJECTS.find(s => s.id === subId);
+      const sState = appState.subjects[subId];
+      const total = sub.questions.length;
+      let done = 0;
+      let correct = 0;
+
+      sub.questions.forEach(q => {
+        const r = sState.userResponses[q.id];
+        if (r && r.submitted) {
+          done++;
+          if (r.isCorrect) correct++;
+        }
+      });
+
+      const score10 = total > 0 ? ((correct / total) * 10).toFixed(1) : '0.0';
+      return { total, done, correct, score10 };
+    }
+
+    // =========================================================================
+    // CHUYỂN ĐỔI MÔN HỌC & CẬP NHẬT HEADER / TOOLBAR
+    // =========================================================================
+    function switchSubject(subId) {
+      appState.activeSubjectId = subId;
+      const sState = getActiveSubState();
+      document.getElementById('searchInput').value = sState.searchQuery;
+      renderAll();
+    }
+
+    function renderSubjectPortal() {
+      const grid = document.getElementById('subjectGrid');
+      grid.innerHTML = SUBJECTS.map(sub => {
+        const isActive = sub.id === appState.activeSubjectId;
+        const stats = calcSubjectStats(sub.id);
+        return `
+          <button class="subject-card ${isActive ? 'active' : ''}" onclick="switchSubject('${sub.id}')">
+            <div class="sub-head">
+              <div class="sub-emoji">${sub.icon}</div>
+              <div>
+                <div class="sub-title">${sub.name}</div>
+                <div class="sub-count">${stats.total} câu hỏi / bài tập</div>
+              </div>
+            </div>
+            <div class="sub-badges">
+              <span class="badge-pill">Đã làm: ${stats.done}/${stats.total}</span>
+              <span class="badge-pill score">Điểm: ${stats.score10}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateToolbarUI() {
+      const sub = getActiveSubject();
+      const sState = getActiveSubState();
+      const stats = calcSubjectStats(sub.id);
+
+      document.getElementById('currentSubjectName').textContent = sub.name;
+      document.getElementById('statDone').textContent = `${stats.done}/${stats.total}`;
+      document.getElementById('statCorrect').textContent = stats.correct;
+      document.getElementById('statScore').textContent = stats.score10;
+
+      // Nút Ẩn/Hiện tất cả đáp án
+      const btnToggle = document.getElementById('btnToggleAllAnswers');
+      const iconToggle = document.getElementById('iconToggleAll');
+      const textToggle = document.getElementById('textToggleAll');
+      if (sState.showAllAnswers) {
+        btnToggle.classList.add('active-state');
+        iconToggle.textContent = '🙈';
+        textToggle.textContent = 'Ẩn tất cả đáp án';
+      } else {
+        btnToggle.classList.remove('active-state');
+        iconToggle.textContent = '👁️';
+        textToggle.textContent = 'Hiện tất cả đáp án';
+      }
+
+      // Nút Xáo trộn
+      const btnShuffle = document.getElementById('btnShuffle');
+      const textShuffle = document.getElementById('textShuffle');
+      if (sState.isShuffled) {
+        btnShuffle.classList.add('active-state');
+        textShuffle.textContent = 'Đang xáo trộn';
+      } else {
+        btnShuffle.classList.remove('active-state');
+        textShuffle.textContent = 'Xáo trộn';
+      }
+    }
+
+    function renderTopicFilters() {
+      const sub = getActiveSubject();
+      const sState = getActiveSubState();
+      const container = document.getElementById('topicPills');
+
+      let html = `
+        <button class="pill-btn ${sState.topicFilter === 'all' ? 'active' : ''}" onclick="setTopicFilter('all')">
+          Tất cả (${sub.questions.length} câu)
+        </button>
+      `;
+
+      sub.topics.forEach(t => {
+        html += `
+          <button class="pill-btn ${sState.topicFilter === t.id ? 'active' : ''}" onclick="setTopicFilter('${t.id}')">
+            ${t.label}
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      // Cập nhật nút trạng thái
+      document.querySelectorAll('#statusPills .status-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.status === sState.statusFilter);
+      });
+    }
+
+    // =========================================================================
+    // XỬ LÝ TƯƠNG TÁC CÁC DẠNG BÀI TẬP
+    // =========================================================================
+    function findQuestion(qId) {
+      return getActiveSubject().questions.find(q => q.id === qId);
+    }
+
+    function afterResponseUpdate(qId) {
+      renderSubjectPortal();
+      updateToolbarUI();
+      renderSingleCard(qId);
+    }
+
+    // 1. Trắc nghiệm 1 đáp án
+    function selectMcq(qId, optKey) {
+      const q = findQuestion(qId);
+      const sState = getActiveSubState();
+      sState.userResponses[qId] = {
+        answer: optKey,
+        submitted: true,
+        isCorrect: optKey === q.answer
+      };
+      afterResponseUpdate(qId);
+    }
+
+    // 2. Chọn nhiều ý đúng
+    function toggleMultiOption(qId, itemId) {
+      const q = findQuestion(qId);
+      const sState = getActiveSubState();
+      const cur = sState.userResponses[qId] || { answer: [], submitted: false, isCorrect: false };
+      let arr = Array.isArray(cur.answer) ? [...cur.answer] : [];
+      const maxSelect = q.answer.length;
+
+      if (arr.includes(itemId)) {
+        arr = arr.filter(x => x !== itemId);
+      } else {
+        if (arr.length >= maxSelect) arr.shift();
+        arr.push(itemId);
+      }
+
+      sState.userResponses[qId] = { answer: arr, submitted: false, isCorrect: false };
+      afterResponseUpdate(qId);
+    }
+
+    function checkMultiSelect(qId) {
+      const q = findQuestion(qId);
+      const sState = getActiveSubState();
+      const cur = sState.userResponses[qId];
+      if (!cur || !Array.isArray(cur.answer) || cur.answer.length === 0) {
+        showToast(`💡 Em hãy chọn ${q.answer.length} ý trước khi kiểm tra nhé!`);
+        return;
+      }
+      const u = [...cur.answer].sort();
+      const a = [...q.answer].sort();
+      const isCorrect = u.length === a.length && u.every((v, i) => v === a[i]);
+      sState.userResponses[qId] = { answer: cur.answer, submitted: true, isCorrect };
+      afterResponseUpdate(qId);
+    }
+
+    // 3. Đúng / Sai hoặc Phân loại (2 lựa chọn trên từng dòng)
+    function selectTrueFalse(qId, stmtId, val) {
+      const q = findQuestion(qId);
+      const sState = getActiveSubState();
+      const cur = sState.userResponses[qId] || { answer: {}, submitted: false, isCorrect: false };
+      const map = { ...(cur.answer || {}) };
+      map[stmtId] = val;
+
+      const allDone = q.statements.every(st => map[st.id] !== undefined);
+      const isCorrect = allDone && q.statements.every(st => map[st.id] === st.answer);
+
+      sState.userResponses[qId] = { answer: map, submitted: allDone, isCorrect };
+      afterResponseUpdate(qId);
+    }
+
+    // 4. Điền từ vào chỗ trống (Hỗ trợ 2, 3 hoặc 4 chỗ trống)
+    function setActiveBlank(qId, idx) {
+      const sState = getActiveSubState();
+      sState.activeBlank[qId] = idx;
+      renderSingleCard(qId);
+    }
+
+    function fillBlankFromBank(qId, word) {
+      const q = findQuestion(qId);
+      const sState = getActiveSubState();
+      const n = q.answers.length;
+      const cur = sState.userResponses[qId] || { answer: Array(n).fill(''), submitted: false, isCorrect: false };
+      const vals = Array.isArray(cur.answer) ? [...cur.answer] : Array(n).fill('');
+      while (vals.length < n) vals.push('');
+
+      let target = sState.activeBlank[qId];
+      if (target === undefined || target === null || target >= n) {
+        const emptyIdx = vals.findIndex(v => !v);
+        target = emptyIdx !== -1 ? emptyIdx : 0;
+      }
+
+      vals[target] = word;
+      const nextEmpty = vals.findIndex((v, i) => i > target && !v);
+      sState.activeBlank[qId] = nextEmpty !== -1 ? nextEmpty : ((target + 1) % n);
+
+      sState.userResponses[qId] = { answer: vals, submitted: false, isCorrect: false };
+      afterResponseUpdate(qId);
+    }
+
+    function handleBlankInput(qId, idx, val) {
+      const q = findQuestion(qId);
+      const sState = getActiveSubState();
+      const n = q.answers.length;
+      const cur = sState.userResponses[qId] || { answer: Array(n).fill(''), submitted: false, isCorrect: false };
+      const vals = Array.isArray(cur.answer) ? [...cur.answer] : Array(n).fill('');
+      while (vals.length < n) vals.push('');
+      vals[idx] = val;
+      sState.userResponses[qId] = { answer: vals, submitted: false, isCorrect: false };
+    }
+
+    function clearBlankSlot(qId, idx) {
+      const q = findQuestion(qId);
+      const sState = getActiveSubState();
+      const n = q.answers.length;
+      const cur = sState.userResponses[qId] || { answer: Array(n).fill(''), submitted: false, isCorrect: false };
+      const vals = Array.isArray(cur.answer) ? [...cur.answer] : Array(n).fill('');
+      vals[idx] = '';
+      sState.activeBlank[qId] = idx;
+      sState.userResponses[qId] = { answer: vals, submitted: false, isCorrect: false };
+      afterResponseUpdate(qId);
+    }
+
+    function checkFillBlank(qId) {
+      const q = findQuestion(qId);
+      const sState = getActiveSubState();
+      const n = q.answers.length;
+      const cur = sState.userResponses[qId];
+      const vals = (cur && Array.isArray(cur.answer)) ? cur.answer : Array(n).fill('');
+
+      if (vals.slice(0, n).some(v => !v || !v.trim())) {
+        showToast(`✍️ Em hãy điền đủ cả ${n} chỗ trống trước khi kiểm tra nhé!`);
+        return;
+      }
+
+      const isSlotOk = (idx) => {
+        const uNorm = normalizeText(vals[idx]);
+        if (q.altAnswers && q.altAnswers[idx]) {
+          return q.altAnswers[idx].some(alt => normalizeText(alt) === uNorm);
+        }
+        return uNorm === normalizeText(q.answers[idx]);
+      };
+
+      const isCorrect = q.answers.every((_, idx) => isSlotOk(idx));
+      sState.userResponses[qId] = { answer: vals, submitted: true, isCorrect };
+      afterResponseUpdate(qId);
+    }
+
+    // 5. Nối cột A - B
+    function handleMatchSelect(qId, leftId, rightId) {
+      const sState = getActiveSubState();
+      const cur = sState.userResponses[qId] || { answer: {}, submitted: false, isCorrect: false };
+      const map = { ...(cur.answer || {}) };
+      map[leftId] = rightId;
+      sState.userResponses[qId] = { answer: map, submitted: false, isCorrect: false };
+      afterResponseUpdate(qId);
+    }
+
+    function checkMatching(qId) {
+      const q = findQuestion(qId);
+      const sState = getActiveSubState();
+      const cur = sState.userResponses[qId];
+      const map = (cur && cur.answer) ? cur.answer : {};
+
+      if (!q.leftItems.every(item => map[item.id])) {
+        showToast('🔗 Em hãy chọn đủ cặp nối cho tất cả các mục nhé!');
+        return;
+      }
+
+      const isCorrect = q.leftItems.every(item => map[item.id] === q.answer[item.id]);
+      sState.userResponses[qId] = { answer: map, submitted: true, isCorrect };
+      afterResponseUpdate(qId);
+    }
+
+    // 6. Sắp xếp thứ tự các bước
+    function handleOrderSelect(qId, itemId, stepNum) {
+      const sState = getActiveSubState();
+      const cur = sState.userResponses[qId] || { answer: {}, submitted: false, isCorrect: false };
+      const map = { ...(cur.answer || {}) };
+      map[itemId] = stepNum;
+      sState.userResponses[qId] = { answer: map, submitted: false, isCorrect: false };
+      afterResponseUpdate(qId);
+    }
+
+    function checkOrdering(qId) {
+      const q = findQuestion(qId);
+      const sState = getActiveSubState();
+      const cur = sState.userResponses[qId];
+      const map = (cur && cur.answer) ? cur.answer : {};
+
+      if (!q.items.every(item => map[item.id])) {
+        showToast('🔢 Em hãy chọn số thứ tự (1 → 4) cho đủ các bước nhé!');
+        return;
+      }
+
+      const isCorrect = q.correctOrder.every((itemId, idx) => String(map[itemId]) === String(idx + 1));
+      sState.userResponses[qId] = { answer: map, submitted: true, isCorrect };
+      afterResponseUpdate(qId);
+    }
+
+    // 7. Tự luận / Thực hành
+    function handleEssayInput(qId, text) {
+      const sState = getActiveSubState();
+      const cur = sState.userResponses[qId] || { answer: '', submitted: false, isCorrect: false };
+      sState.userResponses[qId] = { ...cur, answer: text };
+    }
+
+    function markEssayMastered(qId, isMastered) {
+      const sState = getActiveSubState();
+      const cur = sState.userResponses[qId] || { answer: '', submitted: false, isCorrect: false };
+      sState.userResponses[qId] = { ...cur, submitted: true, isCorrect: isMastered };
+      afterResponseUpdate(qId);
+      showToast(isMastered ? '🌟 Tuyệt vời! Đã ghi nhận em nắm vững câu này.' : '📝 Đã đánh dấu cần ôn thêm câu này.');
+    }
+
+    // =========================================================================
+    // ẨN / HIỆN ĐÁP ÁN, XÁO TRỘN & LÀM MỚI
+    // =========================================================================
+    function toggleSingleAnswer(qId) {
+      const sState = getActiveSubState();
+      const nextVal = !isAnswerRevealed(qId);
+      sState.revealedMap[qId] = nextVal;
+      if (!nextVal && sState.showAllAnswers) {
+        sState.showAllAnswers = false;
+        getActiveSubject().questions.forEach(item => {
+          if (item.id !== qId) sState.revealedMap[item.id] = true;
+        });
+        updateToolbarUI();
+      }
+      renderSingleCard(qId);
+    }
+
+    function toggleAllAnswers() {
+      const sub = getActiveSubject();
+      const sState = getActiveSubState();
+      sState.showAllAnswers = !sState.showAllAnswers;
+      sub.questions.forEach(q => {
+        sState.revealedMap[q.id] = sState.showAllAnswers;
+      });
+      updateToolbarUI();
+      renderQuestions();
+      showToast(sState.showAllAnswers ? `👁️ Đã hiện đáp án môn ${sub.name}` : `🙈 Đã ẩn đáp án môn ${sub.name}`);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function toggleShuffle() {
+      const sub = getActiveSubject();
+      const sState = getActiveSubState();
+      sState.isShuffled = !sState.isShuffled;
+      if (sState.isShuffled) {
+        sState.questionOrder = shuffleArray(sub.questions.map((_, i) => i));
+        showToast('🔀 Đã xáo trộn ngẫu nhiên thứ tự câu hỏi!');
+      } else {
+        sState.questionOrder = sub.questions.map((_, i) => i);
+        showToast('📋 Đã khôi phục thứ tự câu hỏi ban đầu!');
+      }
+      updateToolbarUI();
+      renderQuestions();
+    }
+
+    function openResetModal(target) {
+      appState.resetTarget = target;
+      const sub = getActiveSubject();
+      const sState = getActiveSubState();
+      document.getElementById('shuffleOnResetCheckbox').checked = sState.isShuffled;
+
+      if (target === 'all') {
+        document.getElementById('modalTitle').textContent = '🔄 Làm mới TẤT CẢ 4 môn học?';
+        document.getElementById('modalDesc').textContent = 'Toàn bộ lựa chọn và điểm số của cả 4 môn (Lịch sử & Địa lí, Khoa học, Tin học, Công nghệ) sẽ được xóa về 0 và ẩn hết đáp án.';
+      } else {
+        document.getElementById('modalTitle').textContent = `🔄 Làm mới môn ${sub.name}?`;
+        document.getElementById('modalDesc').textContent = `Toàn bộ câu trả lời và điểm số của môn ${sub.name} sẽ được xóa về 0, đồng thời tất cả đáp án sẽ được ẩn đi để em ôn lại từ đầu.`;
+      }
+      document.getElementById('resetModal').classList.add('open');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.remove('open');
+    }
+
+    function resetSubjectData(subId, shouldShuffle) {
+      const sub = SUBJECTS.find(s => s.id === subId);
+      const baseOrder = sub.questions.map((_, idx) => idx);
+      appState.subjects[subId] = {
+        ...appState.subjects[subId],
+        showAllAnswers: false,
+        isShuffled: shouldShuffle,
+        questionOrder: shouldShuffle ? shuffleArray(baseOrder) : baseOrder,
+        userResponses: {},
+        revealedMap: {},
+        activeBlank: {}
+      };
+    }
+
+    function confirmReset() {
+      const shouldShuffle = document.getElementById('shuffleOnResetCheckbox').checked;
+      if (appState.resetTarget === 'all') {
+        SUBJECTS.forEach(s => resetSubjectData(s.id, shouldShuffle));
+        showToast('🌟 Đã làm mới toàn bộ 4 môn học! Chúc em ôn tập thật tốt!');
+      } else {
+        const sub = getActiveSubject();
+        resetSubjectData(sub.id, shouldShuffle);
+        showToast(`🌟 Đã làm mới môn ${sub.name}! Bắt đầu ôn lại từ đầu nào!`);
+      }
+      closeResetModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    // =========================================================================
+    // BỘ LỌC CHỦ ĐỀ, TRẠNG THÁI & TÌM KIẾM
+    // =========================================================================
+    function setTopicFilter(topicId) {
+      getActiveSubState().topicFilter = topicId;
+      renderTopicFilters();
+      renderQuestions();
+    }
+
+    function setStatusFilter(status) {
+      getActiveSubState().statusFilter = status;
+      renderTopicFilters();
+      renderQuestions();
+    }
+
+    function handleSearch(val) {
+      getActiveSubState().searchQuery = val.trim().toLowerCase();
+      renderQuestions();
+    }
+
+    function resetFilters() {
+      const sState = getActiveSubState();
+      sState.topicFilter = 'all';
+      sState.statusFilter = 'all';
+      sState.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderTopicFilters();
+      renderQuestions();
+    }
+
+    // =========================================================================
+    // RENDER THẺ CÂU HỎI
+    // =========================================================================
+    function getTypeLabel(type) {
+      switch (type) {
+        case 'mcq': return 'Trắc nghiệm 1 đáp án';
+        case 'multi_select': return 'Chọn nhiều ý đúng';
+        case 'true_false': return 'Đúng / Sai';
+        case 'fill_blank': return 'Điền từ chỗ trống';
+        case 'matching': return 'Nối cột A - B';
+        case 'ordering': return 'Sắp xếp thứ tự';
+        case 'essay': return 'Tự luận / Thực hành';
+        default: return 'Câu hỏi';
+      }
+    }
+
+    function buildCardHTML(q) {
+      const sub = getActiveSubject();
+      const sState = getActiveSubState();
+      const resp = sState.userResponses[q.id];
+      const revealed = isAnswerRevealed(q.id);
+      const topicObj = sub.topics.find(t => t.id === q.topic);
+
+      let cardStateClass = '';
+      let resultBadge = '';
+      if (resp && resp.submitted) {
+        if (resp.isCorrect) {
+          cardStateClass = 'is-correct';
+          resultBadge = `<span class="q-result-tag ok">✅ Chính xác</span>`;
+        } else {
+          cardStateClass = 'is-wrong';
+          resultBadge = `<span class="q-result-tag err">❌ Chưa đúng</span>`;
+        }
+      }
+
+      const visualHTML = (q.visual && VISUALS[q.visual])
+        ? `<div class="q-visual">${VISUALS[q.visual]}</div>`
+        : '';
+
+      let bodyHTML = '';
+
+      // 1. MCQ
+      if (q.type === 'mcq') {
+        const userChoice = resp ? resp.answer : null;
+        bodyHTML = `<div class="mcq-grid">`;
+        for (const [key, text] of Object.entries(q.options)) {
+          const isChosen = userChoice === key;
+          const isRight = q.answer === key;
+          let cls = 'mcq-btn';
+          let suffix = '';
+
+          if (resp && resp.submitted) {
+            if (isChosen && isRight) {
+              cls += ' selected-correct';
+              suffix = '<span style="margin-left:auto;color:#059669;font-weight:800;">✓</span>';
+            } else if (isChosen && !isRight) {
+              cls += ' selected-wrong';
+              suffix = '<span style="margin-left:auto;color:#dc2626;font-weight:800;">✕</span>';
+            } else if (revealed && isRight) {
+              cls += ' revealed-ans';
+              suffix = '<span style="margin-left:auto;font-size:0.75rem;color:#065f46;background:#d1fae5;padding:2px 7px;border-radius:6px;font-weight:800;">Đáp án</span>';
+            }
+          } else if (revealed && isRight) {
+            cls += ' revealed-ans';
+            suffix = '<span style="margin-left:auto;font-size:0.75rem;color:#065f46;background:#d1fae5;padding:2px 7px;border-radius:6px;font-weight:800;">Đáp án</span>';
+          }
+
+          bodyHTML += `
+            <button class="${cls}" onclick="selectMcq('${q.id}', '${key}')">
+              <span class="mcq-key">${key.toUpperCase()}</span>
+              <span>${escapeHTML(text)}</span>
+              ${suffix}
+            </button>
+          `;
+        }
+        bodyHTML += `</div>`;
+      }
+
+      // 2. MULTI SELECT
+      else if (q.type === 'multi_select') {
+        const selected = (resp && Array.isArray(resp.answer)) ? resp.answer : [];
+        const isSubmitted = resp && resp.submitted;
+
+        bodyHTML = `
+          <div class="multi-box">
+            <div class="multi-prompt-a">${escapeHTML(q.promptA)} <em>(Chọn ${q.answer.length} ý)</em></div>
+            <div class="multi-items">
+              ${q.itemsB.map(item => {
+                const isChecked = selected.includes(item.id);
+                const isRight = q.answer.includes(item.id);
+                let cls = 'multi-item-btn';
+                let mark = '';
+
+                if (isSubmitted) {
+                  if (isChecked && isRight) {
+                    cls += ' checked';
+                    mark = '<span style="margin-left:auto;color:#059669;font-weight:800;font-size:0.8rem;">✓ Đúng</span>';
+                  } else if (isChecked && !isRight) {
+                    cls += ' wrong-checked';
+                    mark = '<span style="margin-left:auto;color:#dc2626;font-weight:800;font-size:0.8rem;">✕ Sai</span>';
+                  } else if (revealed && isRight) {
+                    cls += ' checked';
+                    mark = '<span style="margin-left:auto;color:#065f46;font-weight:800;font-size:0.78rem;">Đáp án</span>';
+                  }
+                } else if (isChecked || (revealed && isRight)) {
+                  cls += ' checked';
+                }
+
+                return `
+                  <button class="${cls}" onclick="toggleMultiOption('${q.id}', '${item.id}')">
+                    <span class="check-square">${(isChecked || (revealed && isRight)) ? '✓' : ''}</span>
+                    <span>${escapeHTML(item.text)}</span>
+                    ${mark}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #e2e8f0;">
+              <span style="font-size:0.8rem;color:#64748b;">Đã chọn: <strong>${selected.length}/${q.answer.length}</strong> ý</span>
+              <button class="btn btn-primary" onclick="checkMultiSelect('${q.id}')">Kiểm tra câu này</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. TRUE / FALSE (HOẶC PHÂN LOẠI)
+      else if (q.type === 'true_false') {
+        const userMap = (resp && resp.answer) ? resp.answer : {};
+        const choices = q.btnLabels || ['Đ', 'S'];
+
+        bodyHTML = `<div class="tf-list">`;
+        q.statements.forEach(st => {
+          const uVal = userMap[st.id];
+          const hasAns = uVal !== undefined;
+          const isRight = uVal === st.answer;
+          let rowCls = 'tf-row';
+          if (hasAns) rowCls += isRight ? ' ok' : ' err';
+
+          bodyHTML += `
+            <div class="${rowCls}">
+              <div class="tf-text">${escapeHTML(st.text)}</div>
+              <div class="tf-btns">
+                ${choices.map(ch => {
+                  let bCls = 'tf-btn';
+                  if (uVal === ch) {
+                    bCls += (ch === st.answer) ? ' chosen-ok' : ' chosen-err';
+                  } else if (revealed && st.answer === ch) {
+                    bCls += ' hint-ans';
+                  }
+                  return `<button class="${bCls}" onclick="selectTrueFalse('${q.id}', '${st.id}', '${ch}')">${ch}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        });
+        bodyHTML += `</div>`;
+      }
+
+      // 4. FILL BLANK (2, 3 HOẶC 4 CHỖ TRỐNG)
+      else if (q.type === 'fill_blank') {
+        const n = q.answers.length;
+        const vals = (resp && Array.isArray(resp.answer)) ? resp.answer : Array(n).fill('');
+        const isSubmitted = resp && resp.submitted;
+        const activeIdx = sState.activeBlank[q.id] !== undefined ? sState.activeBlank[q.id] : 0;
+
+        const parts = q.template.split(/\(\d\)\s*___/);
+        let passageHTML = parts[0] || '';
+        for (let i = 0; i < n; i++) {
+          const v = vals[i] || '';
+          let chipCls = 'blank-chip';
+          if (isSubmitted) {
+            const uNorm = normalizeText(v);
+            const ok = (q.altAnswers && q.altAnswers[i])
+              ? q.altAnswers[i].some(a => normalizeText(a) === uNorm)
+              : uNorm === normalizeText(q.answers[i]);
+            chipCls += ok ? ' ok' : ' err';
+          } else if (activeIdx === i) {
+            chipCls += ' active';
+          }
+          const label = v ? escapeHTML(v) : `(${i + 1}) ...........`;
+          const clearBtn = v ? `<span onclick="event.stopPropagation();clearBlankSlot('${q.id}',${i})" title="Xóa" style="font-size:0.75rem;opacity:0.7;">✕</span>` : '';
+          passageHTML += `<span class="${chipCls}" onclick="setActiveBlank('${q.id}', ${i})">${label}${clearBtn}</span>${parts[i + 1] || ''}`;
+        }
+
+        bodyHTML = `
+          <div class="fill-box">
+            <div class="fill-passage">${passageHTML}</div>
+            <div style="font-size:0.79rem;color:#64748b;margin-bottom:6px;">
+              Bấm vào từ gợi ý bên dưới để điền vào chỗ trống <strong>(${activeIdx + 1})</strong>:
+            </div>
+            <div class="word-bank">
+              ${q.wordBank.map(w => {
+                const cleanW = w.trim();
+                const isUsed = vals.some(v => normalizeText(v) === normalizeText(cleanW));
+                return `<button class="bank-word ${isUsed ? 'used' : ''}" onclick="fillBlankFromBank('${q.id}', '${cleanW.replace(/'/g, "\\'")}')">${escapeHTML(cleanW)}</button>`;
+              }).join('')}
+            </div>
+            <div class="fill-inputs-row">
+              <div class="fill-text-inputs">
+                ${Array.from({ length: n }).map((_, i) => `
+                  <input type="text" value="${escapeHTML(vals[i] || '')}" placeholder="Ô (${i + 1})..."
+                    onfocus="setActiveBlank('${q.id}', ${i})"
+                    oninput="handleBlankInput('${q.id}', ${i}, this.value)" />
+                `).join('')}
+              </div>
+              <button class="btn btn-primary" onclick="checkFillBlank('${q.id}')">Kiểm tra</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 5. MATCHING
+      else if (q.type === 'matching') {
+        const uMap = (resp && resp.answer) ? resp.answer : {};
+        const isSubmitted = resp && resp.submitted;
+
+        bodyHTML = `
+          <div class="match-box">
+            <div class="match-ref-b">
+              <div style="font-size:0.76rem;font-weight:800;color:#0369a1;text-transform:uppercase;margin-bottom:4px;">Nội dung Cột B:</div>
+              ${q.rightItems.map(r => `<div>${escapeHTML(r.text)}</div>`).join('')}
+            </div>
+            ${q.leftItems.map(l => {
+              const chosen = uMap[l.id] || '';
+              const rightAns = q.answer[l.id];
+              let rowCls = 'match-row';
+              if (isSubmitted) rowCls += (chosen === rightAns) ? ' ok' : ' err';
+
+              return `
+                <div class="${rowCls}">
+                  <span style="font-weight:700;font-size:0.92rem;">${escapeHTML(l.text)}</span>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span style="font-size:0.8rem;color:#64748b;">Nối với:</span>
+                    <select onchange="handleMatchSelect('${q.id}', '${l.id}', this.value)">
+                      <option value="">-- Chọn --</option>
+                      ${q.rightItems.map(r => `<option value="${r.id}" ${chosen === r.id ? 'selected' : ''}>Ý ${r.id}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+            <div style="display:flex;justify-content:flex-end;">
+              <button class="btn btn-primary" onclick="checkMatching('${q.id}')">Kiểm tra nối cặp</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 6. ORDERING STEPS
+      else if (q.type === 'ordering') {
+        const uMap = (resp && resp.answer) ? resp.answer : {};
+        const isSubmitted = resp && resp.submitted;
+
+        bodyHTML = `
+          <div class="order-box">
+            ${q.items.map(item => {
+              const chosen = uMap[item.id] || '';
+              const correctStep = String(q.correctOrder.indexOf(item.id) + 1);
+              let borderStyle = '';
+              if (isSubmitted) {
+                borderStyle = (chosen === correctStep)
+                  ? 'border-color:#10b981;background:#ecfdf5;'
+                  : 'border-color:#ef4444;background:#fef2f2;';
+              }
+              return `
+                <div class="order-item" style="${borderStyle}">
+                  <span>${escapeHTML(item.text)}</span>
+                  <select onchange="handleOrderSelect('${q.id}', '${item.id}', this.value)">
+                    <option value="">Bước...</option>
+                    ${q.items.map((_, idx) => `<option value="${idx + 1}" ${chosen === String(idx + 1) ? 'selected' : ''}>Bước ${idx + 1}</option>`).join('')}
+                  </select>
+                </div>
+              `;
+            }).join('')}
+            <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+              <button class="btn btn-primary" onclick="checkOrdering('${q.id}')">Kiểm tra thứ tự</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 7. ESSAY / PRACTICE
+      else if (q.type === 'essay') {
+        const textVal = (resp && typeof resp.answer === 'string') ? resp.answer : '';
+        bodyHTML = `
+          <div class="essay-box">
+            <textarea placeholder="Em có thể gõ nháp câu trả lời của mình vào đây trước khi đối chiếu gợi ý đáp án..."
+              oninput="handleEssayInput('${q.id}', this.value)">${escapeHTML(textVal)}</textarea>
+            <div class="essay-actions">
+              <button class="btn btn-amber" onclick="toggleSingleAnswer('${q.id}')">
+                ${revealed ? '🙈 Ẩn gợi ý đáp án' : '💡 Xem gợi ý đáp án'}
+              </button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn" style="background:#ecfdf5;border-color:#6ee7b7;color:#065f46;" onclick="markEssayMastered('${q.id}', true)">
+                  ✅ Em đã nắm vững
+                </button>
+                <button class="btn" style="background:#fef2f2;border-color:#fca5a5;color:#991b1b;" onclick="markEssayMastered('${q.id}', false)">
+                  📌 Cần ôn lại
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // KHUNG HIỂN THỊ ĐÁP ÁN KHI BẬT
+      let answerBoxHTML = '';
+      if (revealed) {
+        let formattedAns = '';
+        if (q.type === 'mcq') {
+          formattedAns = `${q.answer.toUpperCase()}. ${q.options[q.answer]}`;
+        } else if (q.type === 'fill_blank') {
+          formattedAns = q.answers.map((a, idx) => `(${idx + 1}) ${a}`).join('  ;  ');
+        } else {
+          formattedAns = q.answerText;
+        }
+
+        answerBoxHTML = `
+          <div class="answer-callout">
+            <span style="font-size:1.1rem;">💡</span>
+            <div class="ans-body"><strong>Đáp án chuẩn:</strong>\n${escapeHTML(formattedAns)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article id="card-${q.id}" class="q-card ${cardStateClass}">
+          <div class="q-meta">
+            <div class="q-tags">
+              <span class="q-num">Câu ${q.num}</span>
+              <span class="q-topic-tag">${topicObj ? topicObj.label : ''}</span>
+              <span class="q-type-tag">${getTypeLabel(q.type)}</span>
+              ${resultBadge}
+            </div>
+            <button class="btn-toggle-ans ${revealed ? 'shown' : ''}" onclick="toggleSingleAnswer('${q.id}')">
+              ${revealed ? '🙈 Ẩn đáp án' : '👁️ Xem đáp án'}
+            </button>
+          </div>
+          <h2 class="q-title">${escapeHTML(q.question)}</h2>
+          ${visualHTML}
+          ${bodyHTML}
+          ${answerBoxHTML}
+        </article>
+      `;
+    }
+
+    function renderSingleCard(qId) {
+      const q = findQuestion(qId);
+      const el = document.getElementById(`card-${qId}`);
+      if (q && el) {
+        el.outerHTML = buildCardHTML(q);
+      }
+    }
+
+    function renderQuestions() {
+      const sub = getActiveSubject();
+      const sState = getActiveSubState();
+      const listEl = document.getElementById('questionsList');
+      const emptyEl = document.getElementById('emptyState');
+
+      const ordered = sState.questionOrder.map(idx => sub.questions[idx]);
+      const filtered = ordered.filter(q => {
+        if (sState.topicFilter !== 'all' && q.topic !== sState.topicFilter) return false;
+
+        const resp = sState.userResponses[q.id];
+        if (sState.statusFilter === 'unanswered' && resp && resp.submitted) return false;
+        if (sState.statusFilter === 'wrong' && (!resp || !resp.submitted || resp.isCorrect)) return false;
+        if (sState.statusFilter === 'correct' && (!resp || !resp.submitted || !resp.isCorrect)) return false;
+
+        if (sState.searchQuery) {
+          const hay = [
+            q.question,
+            q.promptA || '',
+            q.template || '',
+            ...(q.options ? Object.values(q.options) : []),
+            ...(q.itemsB ? q.itemsB.map(i => i.text) : []),
+            ...(q.statements ? q.statements.map(s => s.text) : []),
+            ...(q.items ? q.items.map(i => i.text) : [])
+          ].join(' ').toLowerCase();
+          if (!hay.includes(sState.searchQuery)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.style.display = 'block';
+      } else {
+        emptyEl.style.display = 'none';
+        listEl.innerHTML = filtered.map(q => buildCardHTML(q)).join('');
+      }
+    }
+
+    function renderAll() {
+      renderSubjectPortal();
+      updateToolbarUI();
+      renderTopicFilters();
+      renderQuestions();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>

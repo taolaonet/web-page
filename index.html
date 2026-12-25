@@ -1458,9 +1458,730 @@
     };
 
     // =========================================================================
-    // DỮ LIỆU ĐẦY ĐỦ 4 MÔN HỌC (268 CÂU HỎI / BÀI TẬP)
+    // DỮ LIỆU ĐẦY ĐỦ 5 MÔN HỌC (318 CÂU HỎI / BÀI TẬP)
     // =========================================================================
     const SUBJECTS = [
+      {
+        "id": "toan",
+        "name": "Toán",
+        "shortName": "Toán",
+        "icon": "➕",
+        "topics": [
+          {
+            "id": "vietso",
+            "label": "Viết số có nhiều chữ số (Câu 1–10)"
+          },
+          {
+            "id": "docso",
+            "label": "Đọc số có nhiều chữ số (Câu 11–20)"
+          },
+          {
+            "id": "giatri",
+            "label": "Giá trị của chữ số (Câu 21–30)"
+          },
+          {
+            "id": "sosanh",
+            "label": "Sắp xếp dãy số (Câu 31–40)"
+          },
+          {
+            "id": "bieuthuc",
+            "label": "Biểu thức chứa chữ (Câu 41–50)"
+          }
+        ],
+        "questions": [
+          {
+            "id": "toan_1",
+            "topic": "vietso",
+            "num": 1,
+            "type": "mcq",
+            "question": "Số “Bốn trăm linh năm triệu sáu trăm hai mươi nghìn tám trăm” được viết là:",
+            "options": {
+              "A": "405 620 800",
+              "B": "450 620 800",
+              "C": "405 602 800",
+              "D": "405 628 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_2",
+            "topic": "vietso",
+            "num": 2,
+            "type": "mcq",
+            "question": "Số “Sáu trăm linh chín triệu không trăm năm mươi nghìn hai trăm” được viết là:",
+            "options": {
+              "A": "609 500 200",
+              "B": "690 050 200",
+              "C": "609 050 200",
+              "D": "609 052 000"
+            },
+            "answer": "C"
+          },
+          {
+            "id": "toan_3",
+            "topic": "vietso",
+            "num": 3,
+            "type": "mcq",
+            "question": "Số “Hai trăm mười bảy triệu ba trăm bốn mươi nghìn năm trăm” được viết là:",
+            "options": {
+              "A": "217 340 500",
+              "B": "271 340 500",
+              "C": "217 304 500",
+              "D": "217 345 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_4",
+            "topic": "vietso",
+            "num": 4,
+            "type": "mcq",
+            "question": "Số “Năm trăm ba mươi hai triệu bảy trăm linh bốn nghìn chín trăm” được viết là:",
+            "options": {
+              "A": "532 740 900",
+              "B": "532 704 900",
+              "C": "523 704 900",
+              "D": "532 704 090"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_5",
+            "topic": "vietso",
+            "num": 5,
+            "type": "mcq",
+            "question": "Số “Tám trăm linh một triệu bốn trăm sáu mươi nghìn ba trăm” được viết là:",
+            "options": {
+              "A": "810 460 300",
+              "B": "801 460 300",
+              "C": "801 406 300",
+              "D": "801 463 000"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_6",
+            "topic": "vietso",
+            "num": 6,
+            "type": "mcq",
+            "question": "Số “Ba trăm bảy mươi lăm triệu tám trăm hai mươi nghìn một trăm” được viết là:",
+            "options": {
+              "A": "375 820 100",
+              "B": "357 820 100",
+              "C": "375 802 100",
+              "D": "375 821 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_7",
+            "topic": "vietso",
+            "num": 7,
+            "type": "mcq",
+            "question": "Số “Chín trăm mười bốn triệu năm trăm bảy mươi nghìn sáu trăm” được viết là:",
+            "options": {
+              "A": "941 570 600",
+              "B": "914 570 600",
+              "C": "914 507 600",
+              "D": "914 576 000"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_8",
+            "topic": "vietso",
+            "num": 8,
+            "type": "mcq",
+            "question": "Số “Một trăm hai mươi tám triệu chín trăm ba mươi nghìn bốn trăm” được viết là:",
+            "options": {
+              "A": "128 930 400",
+              "B": "182 930 400",
+              "C": "128 903 400",
+              "D": "128 934 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_9",
+            "topic": "vietso",
+            "num": 9,
+            "type": "mcq",
+            "question": "Số “Bảy trăm sáu mươi tư triệu một trăm tám mươi nghìn năm trăm” được viết là:",
+            "options": {
+              "A": "746 180 500",
+              "B": "764 180 500",
+              "C": "764 108 500",
+              "D": "764 185 000"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_10",
+            "topic": "vietso",
+            "num": 10,
+            "type": "mcq",
+            "question": "Số “Năm trăm linh tám triệu chín trăm bốn mươi nghìn bảy trăm” được viết là:",
+            "options": {
+              "A": "508 940 700",
+              "B": "580 940 700",
+              "C": "508 904 700",
+              "D": "508 947 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_11",
+            "topic": "docso",
+            "num": 11,
+            "type": "mcq",
+            "question": "Số 78 320 005 đọc là:",
+            "options": {
+              "A": "Bảy mươi triệu ba trăm hai mươi nghìn không trăm linh năm.",
+              "B": "Bảy mươi tám triệu ba trăm mười nghìn không trăm linh năm.",
+              "C": "Bảy mươi tám triệu ba trăm hai mươi nghìn không trăm năm mươi.",
+              "D": "Bảy mươi tám triệu ba trăm hai mươi nghìn không trăm linh năm."
+            },
+            "answer": "D"
+          },
+          {
+            "id": "toan_12",
+            "topic": "docso",
+            "num": 12,
+            "type": "mcq",
+            "question": "Số 178 320 005 đọc là:",
+            "options": {
+              "A": "Mốt trăm bảy mươi triệu ba trăm hai mươi nghìn không trăm linh năm.",
+              "B": "Mốt trăm bảy mươi tám triệu ba trăm mười nghìn không trăm linh năm.",
+              "C": "Mốt trăm bảy mươi tám triệu ba trăm hai mươi nghìn không trăm năm mươi.",
+              "D": "Một trăm bảy mươi tám triệu ba trăm hai mươi nghìn không trăm linh năm."
+            },
+            "answer": "D"
+          },
+          {
+            "id": "toan_13",
+            "topic": "docso",
+            "num": 13,
+            "type": "mcq",
+            "question": "Số 351 600 307 đọc là:",
+            "options": {
+              "A": "Ba trăm năm mươi mốt triệu sáu nghìn ba trăm linh bảy.",
+              "B": "Ba trăm năm mươi mốt triệu sáu trăm nghìn ba trăm linh bảy.",
+              "C": "Ba trăm năm mươi mốt triệu sáu trăm nghìn không trăm ba mươi bảy.",
+              "D": "Ba trăm năm mươi triệu sáu nghìn ba trăm linh bảy."
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_14",
+            "topic": "docso",
+            "num": 14,
+            "type": "mcq",
+            "question": "Số 235 000 780 đọc là:",
+            "options": {
+              "A": "Hai trăm ba mươi lăm triệu không trăm nghìn bảy trăm tám mươi.",
+              "B": "Hai trăm ba mươi lăm triệu không nghìn tám mươi.",
+              "C": "Hai trăm ba mươi lăm triệu không nghìn bảy trăm tám mươi.",
+              "D": "Cả a, b, c đều sai."
+            },
+            "answer": "C"
+          },
+          {
+            "id": "toan_15",
+            "topic": "docso",
+            "num": 15,
+            "type": "mcq",
+            "question": "Số 178 320 005 đọc là:",
+            "options": {
+              "A": "Một trăm bảy mươi triệu ba trăm hai mươi nghìn không trăm linh năm.",
+              "B": "Một trăm bảy mươi tám triệu ba trăm mười nghìn không trăm linh năm.",
+              "C": "Một trăm bảy mươi tám triệu ba trăm hai mươi nghìn không trăm năm mươi.",
+              "D": "Một trăm bảy mươi tám triệu ba trăm hai mươi nghìn không trăm linh năm."
+            },
+            "answer": "D"
+          },
+          {
+            "id": "toan_16",
+            "topic": "docso",
+            "num": 16,
+            "type": "mcq",
+            "question": "Số 159 320 005 đọc là:",
+            "options": {
+              "A": "Một trăm năm mươi chín triệu ba trăm hai mươi nghìn không trăm linh năm.",
+              "B": "Một trăm bảy mươi tám triệu ba trăm mười nghìn không trăm linh năm.",
+              "C": "Năm trăm bảy mươi tám triệu ba trăm hai mươi nghìn không trăm năm mươi.",
+              "D": "Một trăm bảy mươi tám triệu ba trăm hai mươi nghìn không trăm linh năm."
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_17",
+            "topic": "docso",
+            "num": 17,
+            "type": "mcq",
+            "question": "Số 878 320 005 đọc là:",
+            "options": {
+              "A": "Tám trăm bảy mươi tám triệu ba trăm hai mươi nghìn không trăm linh năm.",
+              "B": "Tám trăm bảy mươi tám triệu ba trăm mười nghìn không trăm linh năm.",
+              "C": "Tám trăm bảy mươi tám triệu ba trăm hai mươi nghìn không trăm năm mươi.",
+              "D": "Một trăm bảy mươi tám triệu ba trăm hai mươi nghìn không trăm linh năm."
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_18",
+            "topic": "docso",
+            "num": 18,
+            "type": "mcq",
+            "question": "Số 217 340 500 được đọc là:",
+            "options": {
+              "A": "Hai trăm mười bảy triệu ba trăm bốn mươi nghìn năm trăm",
+              "B": "Hai trăm bảy mươi mốt triệu ba trăm bốn mươi nghìn năm trăm",
+              "C": "Hai trăm mười bảy triệu ba trăm linh bốn nghìn năm trăm",
+              "D": "Hai trăm mười bảy triệu ba trăm bốn mươi lăm nghìn"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_19",
+            "topic": "docso",
+            "num": 19,
+            "type": "mcq",
+            "question": "Số 532 704 900 được đọc là:",
+            "options": {
+              "A": "Năm trăm ba mươi hai triệu bảy trăm bốn mươi nghìn chín trăm",
+              "B": "Năm trăm ba mươi hai triệu bảy trăm linh bốn nghìn chín trăm",
+              "C": "Năm trăm hai mươi ba triệu bảy trăm linh bốn nghìn chín trăm",
+              "D": "Năm trăm ba mươi hai triệu bảy trăm linh bốn nghìn không trăm chín mươi"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_20",
+            "topic": "docso",
+            "num": 20,
+            "type": "mcq",
+            "question": "Số 375 820 100 được đọc là:",
+            "options": {
+              "A": "Ba trăm bảy mươi lăm triệu tám trăm hai mươi nghìn một trăm",
+              "B": "Ba trăm năm mươi bảy triệu tám trăm hai mươi nghìn một trăm",
+              "C": "Ba trăm bảy mươi lăm triệu tám trăm linh hai nghìn một trăm",
+              "D": "Ba trăm bảy mươi lăm triệu tám trăm hai mươi mốt nghìn"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_21",
+            "topic": "giatri",
+            "num": 21,
+            "type": "mcq",
+            "question": "Giá trị của chữ số 7 trong số 374 519 028 là:",
+            "options": {
+              "A": "700 000",
+              "B": "7 000 000",
+              "C": "70 000 000",
+              "D": "700 000 000"
+            },
+            "answer": "C"
+          },
+          {
+            "id": "toan_22",
+            "topic": "giatri",
+            "num": 22,
+            "type": "mcq",
+            "question": "Giá trị của chữ số 3 trong số 548 326 190 là:",
+            "options": {
+              "A": "30 000",
+              "B": "300 000",
+              "C": "3 000 000",
+              "D": "30 000 000"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_23",
+            "topic": "giatri",
+            "num": 23,
+            "type": "mcq",
+            "question": "Giá trị của chữ số 9 trong số 819 365 742 là:",
+            "options": {
+              "A": "900 000",
+              "B": "9 000 000",
+              "C": "90 000 000",
+              "D": "900 000 000"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_24",
+            "topic": "giatri",
+            "num": 24,
+            "type": "mcq",
+            "question": "Giá trị của chữ số 8 trong số 625 891 403 là:",
+            "options": {
+              "A": "80 000",
+              "B": "8 000 000",
+              "C": "800 000",
+              "D": "80 000 000"
+            },
+            "answer": "C"
+          },
+          {
+            "id": "toan_25",
+            "topic": "giatri",
+            "num": 25,
+            "type": "mcq",
+            "question": "Giá trị của chữ số 6 trong số 736 482 915 là:",
+            "options": {
+              "A": "600 000",
+              "B": "6 000 000",
+              "C": "60 000 000",
+              "D": "600 000 000"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_26",
+            "topic": "giatri",
+            "num": 26,
+            "type": "mcq",
+            "question": "Giá trị của chữ số 9 trong số 492 178 650 là:",
+            "options": {
+              "A": "900 000",
+              "B": "9 000 000",
+              "C": "90 000 000",
+              "D": "900 000 000"
+            },
+            "answer": "C"
+          },
+          {
+            "id": "toan_27",
+            "topic": "giatri",
+            "num": 27,
+            "type": "mcq",
+            "question": "Giá trị của chữ số 3 trong số 283 947 516 là:",
+            "options": {
+              "A": "30 000",
+              "B": "300 000",
+              "C": "3 000 000",
+              "D": "30 000 000"
+            },
+            "answer": "C"
+          },
+          {
+            "id": "toan_28",
+            "topic": "giatri",
+            "num": 28,
+            "type": "mcq",
+            "question": "Giá trị của chữ số 4 trong số 561 428 379 là:",
+            "options": {
+              "A": "400 000",
+              "B": "4 000 000",
+              "C": "40 000 000",
+              "D": "400 000 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_29",
+            "topic": "giatri",
+            "num": 29,
+            "type": "mcq",
+            "question": "Giá trị của chữ số 8 trong số 918 253 640 là:",
+            "options": {
+              "A": "800 000",
+              "B": "8 000 000",
+              "C": "80 000 000",
+              "D": "800 000 000"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_30",
+            "topic": "giatri",
+            "num": 30,
+            "type": "mcq",
+            "question": "Giá trị của chữ số 8 trong số 647 819 532 là:",
+            "options": {
+              "A": "800 000",
+              "B": "8 000 000",
+              "C": "80 000 000",
+              "D": "800 000 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_31",
+            "topic": "sosanh",
+            "num": 31,
+            "type": "mcq",
+            "question": "Chọn số thích hợp điền vào chỗ chấm để dãy số được sắp xếp theo thứ tự từ bé đến lớn:\n28 450 000 ; ... ; 28 540 000 ; 29 100 000",
+            "options": {
+              "A": "28 490 000",
+              "B": "28 600 000",
+              "C": "28 410 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_32",
+            "topic": "sosanh",
+            "num": 32,
+            "type": "mcq",
+            "question": "Chọn số thích hợp điền vào chỗ chấm để dãy số được sắp xếp theo thứ tự từ bé đến lớn:\n45 120 000 ; ... ; 45 500 000 ; 46 000 000",
+            "options": {
+              "A": "45 032 000",
+              "B": "45 180 000",
+              "C": "45 750 000"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_33",
+            "topic": "sosanh",
+            "num": 33,
+            "type": "mcq",
+            "question": "Chọn số thích hợp điền vào chỗ chấm để dãy số được sắp xếp theo thứ tự từ bé đến lớn:\n19 300 000 ; ... ; 19 720 000 ; 20 150 000",
+            "options": {
+              "A": "19 680 000",
+              "B": "19 250 000",
+              "C": "19 890 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_34",
+            "topic": "sosanh",
+            "num": 34,
+            "type": "mcq",
+            "question": "Chọn số thích hợp điền vào chỗ chấm để dãy số được sắp xếp theo thứ tự từ bé đến lớn:\n84 180 000 ; ... ; 84 680 000 ; 85 000 000",
+            "options": {
+              "A": "84 620 000",
+              "B": "84 120 000",
+              "C": "84 950 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_35",
+            "topic": "sosanh",
+            "num": 35,
+            "type": "mcq",
+            "question": "Chọn số thích hợp điền vào chỗ chấm để dãy số được sắp xếp theo thứ tự từ bé đến lớn:\n73 250 000 ; ... ; 73 540 000 ; 74 000 000",
+            "options": {
+              "A": "73 820 000",
+              "B": "73 290 000",
+              "C": "73 610 000"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_36",
+            "topic": "sosanh",
+            "num": 36,
+            "type": "mcq",
+            "question": "Chọn số thích hợp điền vào chỗ chấm để dãy số được sắp xếp theo thứ tự từ bé đến lớn:\n52 200 000 ; ... ; 52 780 000 ; 53 100 000",
+            "options": {
+              "A": "52 740 000",
+              "B": "52 150 000",
+              "C": "52 890 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_37",
+            "topic": "sosanh",
+            "num": 37,
+            "type": "mcq",
+            "question": "Chọn số thích hợp điền vào chỗ chấm để dãy số được sắp xếp theo thứ tự từ bé đến lớn:\n37 150 000 ; ... ; 37 600 000 ; 38 050 000",
+            "options": {
+              "A": "37 540 000",
+              "B": "37 110 000",
+              "C": "37 820 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_38",
+            "topic": "sosanh",
+            "num": 38,
+            "type": "mcq",
+            "question": "Chọn số thích hợp điền vào chỗ chấm để dãy số được sắp xếp theo thứ tự từ bé đến lớn:\n61 180 000 ; ... ; 61 650 000 ; 62 000 000",
+            "options": {
+              "A": "61 480 000",
+              "B": "61 120 000",
+              "C": "61 920 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_39",
+            "topic": "sosanh",
+            "num": 39,
+            "type": "mcq",
+            "question": "Chọn số thích hợp điền vào chỗ chấm để dãy số được sắp xếp theo thứ tự từ bé đến lớn:\n95 150 000 ; ... ; 95 620 000 ; 96 100 000",
+            "options": {
+              "A": "95 430 000",
+              "B": "95 100 000",
+              "C": "95 880 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_40",
+            "topic": "sosanh",
+            "num": 40,
+            "type": "mcq",
+            "question": "Chọn số thích hợp điền vào chỗ chấm để dãy số được sắp xếp theo thứ tự từ bé đến lớn:\n14 280 000 ; ... ; 14 750 000 ; 15 100 000",
+            "options": {
+              "A": "14 670 000",
+              "B": "14 210 000",
+              "C": "14 910 000"
+            },
+            "answer": "A"
+          },
+          {
+            "id": "toan_41",
+            "topic": "bieuthuc",
+            "num": 41,
+            "type": "mcq",
+            "question": "Giá trị của biểu thức a + b × 2 với a = 10 và b = 5 là:",
+            "options": {
+              "A": "15",
+              "B": "20",
+              "C": "25",
+              "D": "30"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_42",
+            "topic": "bieuthuc",
+            "num": 42,
+            "type": "mcq",
+            "question": "Giá trị của biểu thức a + b × 3 với a = 20 và b = 4 là:",
+            "options": {
+              "A": "24",
+              "B": "32",
+              "C": "36",
+              "D": "40"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_43",
+            "topic": "bieuthuc",
+            "num": 43,
+            "type": "mcq",
+            "question": "Giá trị của biểu thức a – b × 2 với a = 30 và b = 5 là:",
+            "options": {
+              "A": "10",
+              "B": "20",
+              "C": "25",
+              "D": "35"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_44",
+            "topic": "bieuthuc",
+            "num": 44,
+            "type": "mcq",
+            "question": "Giá trị của biểu thức a + b × 4 với a = 15 và b = 3 là:",
+            "options": {
+              "A": "19",
+              "B": "27",
+              "C": "30",
+              "D": "35"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_45",
+            "topic": "bieuthuc",
+            "num": 45,
+            "type": "mcq",
+            "question": "Giá trị của biểu thức a – b × 3 với a = 40 và b = 6 là:",
+            "options": {
+              "A": "16",
+              "B": "22",
+              "C": "24",
+              "D": "28"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_46",
+            "topic": "bieuthuc",
+            "num": 46,
+            "type": "mcq",
+            "question": "Giá trị của biểu thức a + b × 5 với a = 12 và b = 2 là:",
+            "options": {
+              "A": "18",
+              "B": "22",
+              "C": "25",
+              "D": "30"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_47",
+            "topic": "bieuthuc",
+            "num": 47,
+            "type": "mcq",
+            "question": "Giá trị của biểu thức a + b × 2 với a = 18 và b = 4 là:",
+            "options": {
+              "A": "22",
+              "B": "26",
+              "C": "30",
+              "D": "34"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_48",
+            "topic": "bieuthuc",
+            "num": 48,
+            "type": "mcq",
+            "question": "Giá trị của biểu thức a + b × 2 với a = 25 và b = 5 là:",
+            "options": {
+              "A": "30",
+              "B": "35",
+              "C": "40",
+              "D": "45"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_49",
+            "topic": "bieuthuc",
+            "num": 49,
+            "type": "mcq",
+            "question": "Giá trị của biểu thức a – b × 5 với a = 50 và b = 6 là:",
+            "options": {
+              "A": "15",
+              "B": "20",
+              "C": "25",
+              "D": "30"
+            },
+            "answer": "B"
+          },
+          {
+            "id": "toan_50",
+            "topic": "bieuthuc",
+            "num": 50,
+            "type": "mcq",
+            "question": "Giá trị của biểu thức a + b × 3 với a = 14 và b = 3 là:",
+            "options": {
+              "A": "17",
+              "B": "23",
+              "C": "26",
+              "D": "29"
+            },
+            "answer": "B"
+          }
+        ]
+      },
+
       {
         id: 'lsdl',
         name: 'Lịch sử & Địa lí',
@@ -2262,7 +2983,7 @@
       document.getElementById('shuffleOnResetCheckbox').checked = sState.isShuffled;
 
       if (target === 'all') {
-        document.getElementById('modalTitle').textContent = '🔄 Làm mới TẤT CẢ 4 môn học?';
+        document.getElementById('modalTitle').textContent = '🔄 Làm mới TẤT CẢ 5 môn học?';
         document.getElementById('modalDesc').textContent = 'Toàn bộ lựa chọn và điểm số của cả 4 môn (Lịch sử & Địa lí, Khoa học, Tin học, Công nghệ) sẽ được xóa về 0 và ẩn hết đáp án.';
       } else {
         document.getElementById('modalTitle').textContent = `🔄 Làm mới môn ${sub.name}?`;
@@ -2293,7 +3014,7 @@
       const shouldShuffle = document.getElementById('shuffleOnResetCheckbox').checked;
       if (appState.resetTarget === 'all') {
         SUBJECTS.forEach(s => resetSubjectData(s.id, shouldShuffle));
-        showToast('🌟 Đã làm mới toàn bộ 4 môn học! Chúc em ôn tập thật tốt!');
+        showToast('🌟 Đã làm mới toàn bộ 5 môn học! Chúc em ôn tập thật tốt!');
       } else {
         const sub = getActiveSubject();
         resetSubjectData(sub.id, shouldShuffle);
